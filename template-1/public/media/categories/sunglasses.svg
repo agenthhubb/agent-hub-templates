@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" overflow="hidden" viewBox="0 0 200 180" fill="none">
+  <defs>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4a2b"/><stop offset="1" stop-color="#5a2b17"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7d2b6"/><stop offset="1" stop-color="#e3a985"/></linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a3d"/><stop offset="1" stop-color="#0b0b0c"/></linearGradient>
+  </defs>
+  <!-- hair back -->
+  <path d="M60 70C52 30 82 6 120 8C164 10 190 42 186 88C184 120 192 150 200 180H70C78 150 66 110 60 70Z" fill="url(#hair)"/>
+  <!-- neck + shoulder -->
+  <path d="M104 128L104 160C88 164 72 172 64 180H200V170C180 162 160 156 150 150L148 124Z" fill="#e8b08d"/>
+  <!-- face (3/4, looking left) -->
+  <path d="M78 64C76 98 88 130 114 140C134 146 152 132 156 110C160 88 156 60 146 46C128 30 96 34 78 64Z" fill="url(#skin)"/>
+  <!-- fringe -->
+  <path d="M76 66C82 34 112 20 140 26C160 30 172 46 170 70C160 52 146 44 128 44C108 44 92 54 76 66Z" fill="url(#hair)"/>
+  <!-- cat-eye sunglasses -->
+  <path d="M74 80C88 74 106 72 118 76C120 90 112 100 100 100C88 100 78 92 74 80Z" fill="url(#lens)"/>
+  <path d="M128 76C140 72 156 72 166 76C166 90 158 98 146 98C136 98 128 90 128 76Z" fill="url(#lens)"/>
+  <path d="M70 76C88 70 108 68 120 74M126 74C140 68 158 68 170 72" stroke="#0b0b0c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M118 77C121 75 125 75 128 77" stroke="#0b0b0c" stroke-width="4"/>
+  <path d="M84 96L98 78H104L90 96ZM138 94L150 78H155L143 94Z" fill="#fff" opacity=".25"/>
+  <!-- nose + lips -->
+  <path d="M118 96C116 106 114 112 118 116C121 118 126 117 128 114" stroke="#c98563" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M106 126C112 122 124 122 132 124C128 132 112 134 106 126Z" fill="#d7344a"/>
+  <path d="M108 126C116 128 124 128 131 124.5" stroke="#9e1f31" stroke-width="1.5"/>
+  <!-- hand in the hair -->
+  <path d="M164 60C172 50 184 46 192 52C198 58 196 72 190 86C186 96 180 104 172 104C166 104 164 98 166 90C160 88 158 78 164 70C160 68 160 62 164 60Z" fill="#efc09f"/>
+  <path d="M170 68C176 66 182 66 186 68M168 80C174 78 180 78 186 80M170 92C175 90 180 90 184 92" stroke="#d99a77" stroke-width="2" stroke-linecap="round"/>
+  <path d="M178 46C184 40 192 40 198 46" stroke="#5a2b17" stroke-width="6" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none"><defs><filter id="h-sh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7.199999999999999"/></filter><linearGradient id="h-band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3c42"/><stop offset="0.5" stop-color="#121316"/><stop offset="1" stop-color="#2a2b30"/></linearGradient><linearGradient id="h-cup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0142f"/><stop offset="1" stop-color="#3a0008"/></linearGradient><radialGradient id="h-pad" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#2a2b30"/><stop offset="0.7" stop-color="#111214"/><stop offset="1" stop-color="#050506"/></radialGradient><linearGradient id="h-shine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><ellipse cx="205" cy="350" rx="125" ry="12" fill="#000" opacity="0.18" filter="url(#h-sh)"/>
+<path d="M88 220 C70 120 130 46 206 46 C282 46 342 120 324 220" stroke="url(#h-band)" stroke-width="30" stroke-linecap="round"/>
+<path d="M98 214 C84 130 136 66 206 66 C276 66 328 130 314 214" stroke="#e0142f" stroke-opacity=".9" stroke-width="7" stroke-linecap="round"/>
+<path d="M112 120 C140 80 180 66 206 66" stroke="#fff" stroke-opacity=".25" stroke-width="5" stroke-linecap="round"/>
+<rect x="76" y="196" width="26" height="46" rx="8" fill="#121316"/>
+<rect x="308" y="196" width="26" height="46" rx="8" fill="#121316"/>
+<g transform="translate(102 270) rotate(12)">
+<ellipse cx="0" cy="0" rx="62" ry="78" fill="url(#h-pad)"/>
+<ellipse cx="0" cy="0" rx="50" ry="65" fill="url(#h-cup)"/>
+<ellipse cx="0" cy="0" rx="36" ry="50" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3"/>
+<ellipse cx="-14" cy="-26" rx="16" ry="20" fill="url(#h-shine)" opacity=".6"/>
+</g><g transform="translate(310 270) rotate(-12)">
+<ellipse cx="0" cy="0" rx="62" ry="78" fill="url(#h-pad)"/>
+<ellipse cx="0" cy="0" rx="50" ry="65" fill="url(#h-cup)"/>
+<ellipse cx="0" cy="0" rx="36" ry="50" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3"/>
+<ellipse cx="-14" cy="-26" rx="16" ry="20" fill="url(#h-shine)" opacity=".6"/>
+</g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" fill="none">
+  <defs>
+    <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6b7d"/>
+      <stop offset="1" stop-color="#d93a52"/>
+    </linearGradient>
+    <clipPath id="c"><rect width="560" height="420"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="560" height="420" fill="#f3efe4"/>
+    <!-- river -->
+    <path d="M-20 300c80-30 140 10 220-10s120-80 200-90 120 20 180 0v60c-60 20-110-10-180 0s-120 70-200 90-150-20-220 10Z" fill="#a9dcee"/>
+    <!-- parks -->
+    <rect x="34" y="40" width="120" height="86" rx="18" fill="#cfe9c8"/>
+    <rect x="400" y="300" width="130" height="90" rx="18" fill="#cfe9c8"/>
+    <circle cx="70" cy="74" r="12" fill="#9fd39a"/>
+    <circle cx="112" cy="96" r="16" fill="#9fd39a"/>
+    <circle cx="450" cy="340" r="16" fill="#9fd39a"/>
+    <!-- blocks -->
+    <g fill="#ffffff">
+      <rect x="190" y="36" width="96" height="70" rx="12"/>
+      <rect x="306" y="36" width="120" height="70" rx="12"/>
+      <rect x="446" y="36" width="96" height="70" rx="12"/>
+      <rect x="34" y="150" width="120" height="76" rx="12"/>
+      <rect x="190" y="130" width="96" height="96" rx="12"/>
+      <rect x="306" y="130" width="74" height="74" rx="12"/>
+      <rect x="446" y="130" width="96" height="60" rx="12"/>
+    </g>
+    <!-- roads -->
+    <g stroke="#ffffff" stroke-width="16" stroke-linecap="round">
+      <path d="M-10 130H580M172 -10v440M292 -10v250M432 -10v250"/>
+    </g>
+    <g stroke="#ffd25c" stroke-width="16" stroke-linecap="round">
+      <path d="M-10 240c120-10 220 0 300-20s200-30 300-20"/>
+    </g>
+    <path d="M-10 240c120-10 220 0 300-20s200-30 300-20" stroke="#ffffff" stroke-width="2" stroke-dasharray="10 12" stroke-linecap="round"/>
+    <!-- bridge -->
+    <path d="M330 220l30 110" stroke="#e1dccd" stroke-width="18" stroke-linecap="round"/>
+    <path d="M330 220l30 110" stroke="#ffffff" stroke-width="12" stroke-linecap="round"/>
+
+    <!-- pin -->
+    <ellipse cx="300" cy="196" rx="26" ry="8" fill="#000" opacity=".14"/>
+    <path d="M300 196c-4-10-34-42-34-70a34 34 0 0 1 68 0c0 28-30 60-34 70Z" fill="url(#pin)"/>
+    <circle cx="300" cy="126" r="13" fill="#ffffff"/>
+    <!-- label -->
+    <rect x="336" y="96" width="112" height="40" rx="14" fill="#22262c"/>
+    <text x="392" y="122" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="2">EYE SHOP</text>
+  </g>
+</svg>

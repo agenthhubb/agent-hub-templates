@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 40 200 200" fill="none"><defs><filter id="r-sh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5.3999999999999995"/></filter><linearGradient id="r-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.4"/><stop offset="1" stop-color="#e9eef3" stop-opacity="0.9"/></linearGradient><linearGradient id="r-li" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd3e0"/><stop offset="1" stop-color="#f08aa8"/></linearGradient><linearGradient id="r-au" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f7e1a8"/><stop offset="0.5" stop-color="#c69a46"/><stop offset="1" stop-color="#f3d58f"/></linearGradient></defs><ellipse cx="200" cy="350" rx="110" ry="9" fill="#000" opacity="0.18" filter="url(#r-sh)"/>
+<rect x="168" y="52" width="64" height="72" rx="10" fill="url(#r-au)"/>
+<rect x="184" y="118" width="32" height="26" fill="#d8b36a"/>
+<path d="M104 176 C104 156 120 142 140 142 H260 C280 142 296 156 296 176 V320 C296 336 284 348 268 348 H132 C116 348 104 336 104 320 Z" fill="url(#r-li)"/>
+<path d="M104 176 C104 156 120 142 140 142 H260 C280 142 296 156 296 176 V320 C296 336 284 348 268 348 H132 C116 348 104 336 104 320 Z" fill="url(#r-g)" opacity=".6" stroke="#fff" stroke-width="3"/>
+<rect x="150" y="222" width="100" height="56" rx="6" fill="#fff" opacity=".85"/>
+<path d="M170 250 H230" stroke="#c69a46" stroke-width="3"/>
+<path d="M120 170 V320" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/></svg>

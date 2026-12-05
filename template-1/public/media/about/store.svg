@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#eceef2"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9f3fb"/>
+      <stop offset="1" stop-color="#9fd8ea"/>
+    </linearGradient>
+    <linearGradient id="door" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3f47"/>
+      <stop offset="1" stop-color="#22262c"/>
+    </linearGradient>
+    <linearGradient id="awnA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd25c"/>
+      <stop offset="1" stop-color="#f6b62f"/>
+    </linearGradient>
+    <linearGradient id="pot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f08a6c"/>
+      <stop offset="1" stop-color="#cf6247"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b2530"/>
+      <stop offset="1" stop-color="#46586b"/>
+    </linearGradient>
+    <clipPath id="win"><rect x="78" y="168" width="200" height="150" rx="10"/></clipPath>
+  </defs>
+
+  <!-- ground shadow -->
+  <ellipse cx="240" cy="372" rx="210" ry="16" fill="#000" opacity=".08"/>
+
+  <!-- building -->
+  <rect x="50" y="88" width="380" height="282" rx="22" fill="url(#wall)"/>
+  <rect x="50" y="88" width="380" height="282" rx="22" stroke="#dfe2e8" stroke-width="2"/>
+
+  <!-- sign -->
+  <rect x="150" y="54" width="180" height="58" rx="18" fill="#22262c"/>
+  <path d="M190 70l3 4 4-5 4 5 3-4-1 8h-12Z" fill="#ffd25c"/>
+  <text x="252" y="93" font-family="system-ui, sans-serif" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="3">EYE</text>
+
+  <!-- awning -->
+  <path d="M62 132h356l-10 34H72Z" fill="url(#awnA)"/>
+  <g fill="#fff" opacity=".9">
+    <path d="M106 132h30l-3 34h-30Z"/>
+    <path d="M178 132h30l-2 34h-30Z"/>
+    <path d="M250 132h30l-1 34h-30Z"/>
+    <path d="M322 132h30l1 34h-30Z"/>
+  </g>
+  <path d="M72 166c10 12 26 12 36 0 10 12 26 12 36 0 10 12 26 12 36 0 10 12 26 12 36 0 10 12 26 12 36 0 10 12 26 12 36 0 10 12 26 12 36 0 10 12 26 12 36 0 10 12 26 12 36 0 10 12 26 12 36 0" fill="url(#awnA)"/>
+
+  <!-- shop window -->
+  <rect x="78" y="168" width="200" height="150" rx="10" fill="url(#glass)"/>
+  <g clip-path="url(#win)">
+    <path d="M150 168 230 318h40L190 168ZM100 168l40 150h14L114 168Z" fill="#fff" opacity=".35"/>
+    <!-- shelves -->
+    <rect x="92" y="226" width="172" height="8" rx="4" fill="#ffffff"/>
+    <rect x="92" y="290" width="172" height="8" rx="4" fill="#ffffff"/>
+    <!-- glasses on shelves -->
+    <g>
+      <path d="M104 206h26c2 0 3 2 3 4l-2 8c-1 5-5 8-10 8h-6c-6 0-10-4-11-9l-1-7c0-2 1-4 1-4Z" fill="url(#lens)"/>
+      <path d="M138 206h26c1 0 2 2 1 4l-1 7c-1 5-5 9-11 9h-6c-5 0-9-3-10-8l-2-8c0-2 1-4 3-4Z" fill="url(#lens)"/>
+      <path d="M131 209h9" stroke="#1b2530" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g>
+      <circle cx="198" cy="214" r="12" fill="#f9c86a" stroke="#b07a2a" stroke-width="3"/>
+      <circle cx="230" cy="214" r="12" fill="#f9c86a" stroke="#b07a2a" stroke-width="3"/>
+      <path d="M210 212c4-3 8-3 8 0" stroke="#b07a2a" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g>
+      <path d="M100 270c0-6 4-10 10-10h18c4 0 6 3 5 7l-2 8c-2 6-6 9-12 9h-8c-7 0-11-5-11-14Z" fill="#ef7e95"/>
+      <path d="M164 270c0-6-4-10-10-10h-18c-4 0-6 3-5 7l2 8c2 6 6 9 12 9h8c7 0 11-5 11-14Z" fill="#ef7e95"/>
+    </g>
+    <g>
+      <rect x="190" y="258" width="28" height="22" rx="8" fill="#3d7bd6"/>
+      <rect x="226" y="258" width="28" height="22" rx="8" fill="#3d7bd6"/>
+      <path d="M218 264h8" stroke="#2b2f36" stroke-width="3" stroke-linecap="round"/>
+      <path d="M190 260h64" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+  <rect x="78" y="168" width="200" height="150" rx="10" stroke="#ffffff" stroke-width="6"/>
+
+  <!-- door -->
+  <rect x="304" y="186" width="96" height="184" rx="12" fill="url(#door)"/>
+  <rect x="316" y="200" width="72" height="100" rx="8" fill="url(#glass)" opacity=".85"/>
+  <path d="M324 200l20 100h14L338 200Z" fill="#fff" opacity=".3"/>
+  <rect x="380" y="290" width="6" height="34" rx="3" fill="#ffd25c"/>
+  <rect x="326" y="226" width="52" height="28" rx="6" fill="#ffffff"/>
+  <text x="352" y="245" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#22262c" text-anchor="middle">OPEN</text>
+
+  <!-- plant -->
+  <path d="M60 300c-8-24 6-46 22-50-2 16-6 30-14 42M86 296c-2-26 18-42 36-40-6 16-14 28-26 38M74 300c4-30 2-50-12-64-2 22 2 44 6 60" fill="#5fbf7f"/>
+  <path d="M60 300c-8-24 6-46 22-50M86 296c-2-26 18-42 36-40M74 300c4-30 2-50-12-64" stroke="#3f9a60" stroke-width="2" stroke-linecap="round"/>
+  <path d="M52 300h50l-6 64c-1 5-4 8-9 8H67c-5 0-8-3-9-8Z" fill="url(#pot)"/>
+  <path d="M50 296h54v10H50Z" fill="#d96e52"/>
+
+  <!-- bench sign -->
+  <rect x="164" y="330" width="96" height="40" rx="10" fill="#ffd25c"/>
+  <path d="M176 350h72" stroke="#22262c" stroke-width="4" stroke-linecap="round" opacity=".25"/>
+  <circle cx="212" cy="350" r="10" fill="#22262c"/>
+  <circle cx="212" cy="350" r="4" fill="#ffd25c"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72" fill="none">
+  <!-- crown -->
+  <path d="M22 10L26 15L32 8L38 15L42 10L41 21H23Z" fill="#111"/>
+  <!-- crest -->
+  <path d="M22 22H42V32C42 38 37.5 42 32 44C26.5 42 22 38 22 32Z" fill="#111"/>
+  <path d="M27 26V32C27 35 29 37 32 37C35 37 37 35 37 32V26" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- EYE -->
+  <g fill="#111">
+    <path d="M8 50H20V53.5H12V56.5H19V60H12V63H20V66.5H8Z"/>
+    <path d="M24 50H28.6L32 56.2L35.4 50H40L34 59.8V66.5H30V59.8Z"/>
+    <path d="M44 50H56V53.5H48V56.5H55V60H48V63H56V66.5H44Z"/>
+  </g>
+  <path d="M10 70H54" stroke="#111" stroke-width="1.2" stroke-dasharray="2 2"/>
+</svg>

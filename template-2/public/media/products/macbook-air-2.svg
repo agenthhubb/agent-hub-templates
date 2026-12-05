@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 40 260 260" fill="none"><defs><filter id="l-sh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7.199999999999999"/></filter><linearGradient id="l-lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4dcc2"/><stop offset="1" stop-color="#cfa98a"/></linearGradient><linearGradient id="l-deck" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfa98a"/><stop offset="1" stop-color="#f4dcc2"/></linearGradient><linearGradient id="l-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><ellipse cx="205" cy="330" rx="150" ry="12" fill="#000" opacity="0.2" filter="url(#l-sh)"/>
+<path d="M120 52 L292 96 L268 250 L96 206 Z" fill="url(#l-lid)" stroke="#000" stroke-opacity=".1"/>
+<path d="M120 52 L292 96" stroke="url(#l-edge)" stroke-width="3"/>
+<circle cx="194" cy="150" r="12" fill="#fff" opacity=".35"/>
+<path d="M96 206 L268 250 L352 300 L172 266 Z" fill="url(#l-deck)" stroke="#000" stroke-opacity=".1"/>
+<path d="M172 266 L352 300 L350 308 L170 274 Z" fill="#cfa98a"/>
+<path d="M150 236 L262 264 L304 290 L190 264 Z" fill="#000" opacity=".1"/></svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 230" fill="none">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0c98a"/>
+      <stop offset="1" stop-color="#c88f45"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2=".4" y2="1">
+      <stop offset="0" stop-color="#0d4a63"/>
+      <stop offset=".5" stop-color="#1e9cc3"/>
+      <stop offset="1" stop-color="#9eeefa"/>
+    </linearGradient>
+    <linearGradient id="straw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1d193"/>
+      <stop offset="1" stop-color="#cf9a52"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9dbe3"/>
+    </linearGradient>
+    <clipPath id="lensClip">
+      <path d="M78 128H150C154 128 156 131 155 135L150 165C148 178 139 186 125 186H100C86 186 78 178 76 166L74 134C74 130 75 128 78 128Z"/>
+      <path d="M248 128H176C172 128 170 131 171 135L176 165C178 178 187 186 201 186H226C240 186 248 178 250 166L252 134C252 130 251 128 248 128Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- clouds -->
+  <g>
+    <path d="M18 86C10 86 6 80 9 75C12 70 18 70 21 72C23 65 33 63 38 69C43 64 53 67 52 75C58 76 59 86 52 86Z" fill="url(#cloud)"/>
+    <path d="M70 52C64 52 61 48 63 44C65 40 70 40 72 42C74 37 81 36 85 40C89 36 96 38 95 44C100 45 100 52 95 52Z" fill="url(#cloud)"/>
+    <path d="M44 118C38 118 35 114 37 110C39 106 44 106 46 108C48 103 55 102 59 106C63 102 70 104 69 110C74 111 74 118 69 118Z" fill="url(#cloud)"/>
+    <path d="M240 64C235 64 233 61 234 58C236 55 240 55 242 56C243 52 249 51 252 55C255 52 260 54 259 58C263 59 263 64 259 64Z" fill="url(#cloud)"/>
+  </g>
+
+  <!-- ribbons -->
+  <path d="M190 22C198 14 210 12 214 20C218 28 208 34 214 40C220 46 230 40 234 48" stroke="#f3a3b6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M238 30C246 34 250 44 246 52C242 60 250 66 258 64" stroke="#ef8fa6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M262 186C270 180 280 182 282 190C284 198 292 200 298 194" stroke="#f3a3b6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M30 150l6-6M120 30l6 4" stroke="#f3a3b6" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- hat -->
+  <ellipse cx="164" cy="98" rx="86" ry="21" fill="url(#straw)"/>
+  <ellipse cx="164" cy="98" rx="86" ry="21" stroke="#b98039" stroke-width="2" opacity=".5"/>
+  <path d="M96 96C120 104 208 104 232 96" stroke="#b98039" stroke-width="1.5" opacity=".5"/>
+  <path d="M112 92C114 58 136 44 164 44C192 44 214 58 216 92C196 100 132 100 112 92Z" fill="url(#straw)"/>
+  <path d="M112 82C132 90 196 90 216 82L216 93C196 101 132 101 112 93Z" fill="#2a2522"/>
+  <g stroke="#b98039" stroke-width="1.2" opacity=".45">
+    <path d="M124 62C150 56 178 56 204 62M118 72C148 66 180 66 210 72"/>
+    <path d="M140 48L136 82M164 44V86M188 48L192 82"/>
+  </g>
+  <path d="M130 56C144 48 168 46 186 50" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+
+  <!-- temple arms -->
+  <path d="M74 136L40 162L46 190" stroke="#55585e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M252 136L286 160L280 192" stroke="#3c3f44" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- glasses -->
+  <path d="M70 122H156C164 122 168 128 166 136L160 168C157 186 144 196 126 196H98C80 196 68 186 66 168L64 130C64 125 66 122 70 122Z" fill="url(#wood)"/>
+  <path d="M256 122H170C162 122 158 128 160 136L166 168C169 186 182 196 200 196H228C246 196 258 186 260 168L262 130C262 125 260 122 256 122Z" fill="url(#wood)"/>
+  <path d="M152 126C158 120 168 120 174 126V138C168 132 158 132 152 138Z" fill="#d9a55e"/>
+  <path d="M78 128H150C154 128 156 131 155 135L150 165C148 178 139 186 125 186H100C86 186 78 178 76 166L74 134C74 130 75 128 78 128Z" fill="url(#lens)"/>
+  <path d="M248 128H176C172 128 170 131 171 135L176 165C178 178 187 186 201 186H226C240 186 248 178 250 166L252 134C252 130 251 128 248 128Z" fill="url(#lens)"/>
+  <g clip-path="url(#lensClip)">
+    <path d="M70 200L130 110H150L90 200ZM184 200L244 110H262L202 200Z" fill="#fff" opacity=".22"/>
+  </g>
+  <path d="M72 124H154M172 124H254" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+</svg>

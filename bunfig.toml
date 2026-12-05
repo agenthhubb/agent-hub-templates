@@ -1,0 +1,3 @@
+[install]
+# one flat node_modules at the workspace root: templates and @templates/core resolve the same vue/vite
+linker = "hoisted"

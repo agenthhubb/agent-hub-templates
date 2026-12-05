@@ -1,0 +1,243 @@
+<script setup lang="ts">
+import { discountPercent, formatPrice, useCatalog } from '@templates/core'
+import { computed, ref, watch } from 'vue'
+import { useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
+import AppIcon from '@/components/ui/AppIcon.vue'
+import EmptyState from '@/components/ui/EmptyState.vue'
+import PageNav from '@/components/ui/PageNav.vue'
+import ProductCard from '@/components/ui/ProductCard.vue'
+import { searchProducts } from '@/composables/productSearch'
+import { sortProducts, type SortKey } from '@/composables/sortProducts'
+import type { ShopListingProps } from '.'
+
+const props = defineProps<ShopListingProps>()
+const route = useRoute()
+const router = useRouter()
+const catalog = useCatalog()
+const drawer = ref(false)
+const root = ref<HTMLElement | null>(null)
+
+const sorts: Array<{ value: SortKey; label: string }> = [
+  { value: 'sold', label: 'پرفروش‌ترین' },
+  { value: 'newest', label: 'جدیدترین' },
+  { value: 'cheap', label: 'ارزان‌ترین' },
+  { value: 'expensive', label: 'گران‌ترین' },
+  { value: 'discount', label: 'بیشترین تخفیف' },
+]
+
+/* ── state from the URL ───────────────────────────────────────── */
+const str = (v: unknown) => (typeof v === 'string' ? v : '')
+const categorySlug = computed(() => str(route.params.category))
+const category = computed(() => catalog.value.categories.find((c) => c.slug === categorySlug.value))
+const q = computed(() => str(route.query.q).trim())
+const brandSel = computed(() => str(route.query.brand).split(',').filter(Boolean))
+const sort = computed<SortKey>(() => (sorts.some((s) => s.value === route.query.sort) ? (route.query.sort as SortKey) : 'sold'))
+const price = computed(() => str(route.query.price))
+const inStock = computed(() => route.query.stock === '1')
+const onlyOff = computed(() => route.query.off === '1')
+const page = computed({
+  get: () => Math.max(1, Number.parseInt(str(route.query.page)) || 1),
+  set: (p: number) => update({ page: p > 1 ? String(p) : undefined }, false),
+})
+const qInput = ref(q.value)
+watch(q, (v) => (qInput.value = v))
+
+function update(patch: LocationQueryRaw, resetPage = true) {
+  const query: LocationQueryRaw = { ...route.query, ...patch }
+  if (resetPage) delete query.page
+  for (const k of Object.keys(query)) if (query[k] === undefined || query[k] === '') delete query[k]
+  router.replace({ path: route.path, query })
+}
+const toggleBrand = (slug: string) => {
+  const set = new Set(brandSel.value)
+  if (set.has(slug)) set.delete(slug)
+  else set.add(slug)
+  update({ brand: [...set].join(',') || undefined })
+}
+const clearAll = () => router.replace({ path: '/shop' })
+
+/* ── filtering ────────────────────────────────────────────────── */
+const range = computed(() => props.priceRanges.find((r) => `${r.min}-${r.max}` === price.value))
+const brandOf = (id?: string) => catalog.value.brands.find((b) => b.id === id)
+const brandSlug = (id?: string) => brandOf(id)?.slug ?? id ?? ''
+
+const inCategory = computed(() => catalog.value.products.filter((p) => !category.value || p.categoryId === category.value.id))
+const matches = computed(() => new Set(searchProducts(catalog.value, q.value).map((p) => p.id)))
+const filtered = computed(() =>
+  inCategory.value.filter((p) => {
+    if (q.value && !matches.value.has(p.id)) return false
+    if (brandSel.value.length && !brandSel.value.includes(brandSlug(p.brandId))) return false
+    if (range.value && (p.price < range.value.min || (range.value.max > 0 && p.price > range.value.max))) return false
+    if (inStock.value && !p.inStock) return false
+    if (onlyOff.value && !discountPercent(p)) return false
+    return true
+  }),
+)
+const sorted = computed(() => sortProducts(filtered.value, sort.value))
+const pages = computed(() => Math.max(1, Math.ceil(sorted.value.length / props.pageSize)))
+const visible = computed(() => sorted.value.slice((page.value - 1) * props.pageSize, page.value * props.pageSize))
+const brandCounts = computed(() => {
+  const m = new Map<string, number>()
+  for (const p of inCategory.value) m.set(brandSlug(p.brandId), (m.get(brandSlug(p.brandId)) ?? 0) + 1)
+  return m
+})
+const brands = computed(() => catalog.value.brands.filter((b) => brandCounts.value.get(b.slug ?? b.id)))
+
+const chips = computed(() => {
+  const list: Array<{ label: string; clear: () => void }> = []
+  if (q.value) list.push({ label: `جستجو: ${q.value}`, clear: () => update({ q: undefined }) })
+  for (const slug of brandSel.value) {
+    const b = catalog.value.brands.find((x) => (x.slug ?? x.id) === slug)
+    list.push({ label: b?.name ?? slug, clear: () => toggleBrand(slug) })
+  }
+  if (range.value) list.push({ label: range.value.label, clear: () => update({ price: undefined }) })
+  if (inStock.value) list.push({ label: 'فقط موجود', clear: () => update({ stock: undefined }) })
+  if (onlyOff.value) list.push({ label: 'تخفیف‌دار', clear: () => update({ off: undefined }) })
+  return list
+})
+
+watch(pages, (n) => {
+  if (page.value > n) page.value = 1
+})
+watch(page, () => {
+  if ((root.value?.getBoundingClientRect().top ?? 0) < 0) root.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+})
+watch(() => route.fullPath, () => (drawer.value = false))
+watch(drawer, (open) => (document.documentElement.style.overflow = open ? 'hidden' : ''))
+</script>
+
+<template>
+  <section ref="root" class="page-container scroll-mt-6">
+    <div class="grid items-start gap-6 lg:grid-cols-[270px_minmax(0,1fr)] xl:grid-cols-[290px_minmax(0,1fr)] xl:gap-8">
+      <!-- filters -->
+      <div
+        class="fixed inset-0 z-50 bg-ink/40 transition-opacity lg:static lg:z-auto lg:bg-transparent lg:opacity-100"
+        :class="drawer ? 'opacity-100' : 'pointer-events-none opacity-0 lg:pointer-events-auto'"
+        @click.self="drawer = false"
+      >
+        <aside
+          class="absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-[28px] bg-surface p-5 transition-transform duration-300 lg:sticky lg:top-6 lg:bottom-auto lg:max-h-none lg:translate-y-0 lg:rounded-card lg:p-5 lg:shadow-soft lg:ring-1 lg:ring-line/60"
+          :class="drawer ? 'translate-y-0' : 'translate-y-full'"
+          aria-label="فیلترها"
+        >
+          <div class="flex items-center justify-between">
+            <p class="flex items-center gap-2 text-[16px] font-black"><AppIcon name="filter" :size="20" /> فیلترها</p>
+            <button v-if="chips.length" type="button" class="text-[12px] font-bold text-primary" @click="clearAll">حذف همه</button>
+            <button type="button" class="grid size-9 place-items-center rounded-full bg-mist lg:hidden" aria-label="بستن فیلترها" @click="drawer = false"><AppIcon name="close" :size="18" /></button>
+          </div>
+
+          <form role="search" class="mt-5" @submit.prevent="update({ q: qInput.trim() || undefined })">
+            <label class="flex h-11 items-center gap-2 rounded-control bg-mist px-3">
+              <AppIcon name="search" :size="18" class="shrink-0 text-ink-muted" />
+              <input v-model="qInput" type="search" class="h-full min-w-0 flex-1 bg-transparent text-[13px] outline-none" placeholder="جستجو در نتایج" aria-label="جستجو در نتایج" />
+            </label>
+          </form>
+
+          <fieldset class="mt-6">
+            <legend class="text-[14px] font-black">دسته‌بندی</legend>
+            <ul class="mt-3 space-y-1 text-[13px]">
+              <li>
+                <RouterLink :to="{ path: '/shop', query: { ...route.query, page: undefined } }" class="flex h-9 items-center justify-between rounded-chip px-3 transition" :class="!category ? 'bg-primary-pale font-bold text-primary-deep' : 'hover:bg-mist'">
+                  همهٔ محصولات <span class="text-[11px] text-ink-muted">{{ formatPrice(catalog.products.length) }}</span>
+                </RouterLink>
+              </li>
+              <li v-for="c in catalog.categories" :key="c.id">
+                <RouterLink :to="{ path: `/shop/${c.slug}`, query: { ...route.query, page: undefined, brand: undefined } }" class="flex h-9 items-center justify-between rounded-chip px-3 transition" :class="category?.id === c.id ? 'bg-primary-pale font-bold text-primary-deep' : 'hover:bg-mist'">
+                  {{ c.title }} <span class="text-[11px] text-ink-muted">{{ formatPrice(catalog.products.filter((p) => p.categoryId === c.id).length) }}</span>
+                </RouterLink>
+              </li>
+            </ul>
+          </fieldset>
+
+          <fieldset v-if="brands.length" class="mt-6">
+            <legend class="text-[14px] font-black">برند</legend>
+            <div class="mt-3 space-y-2">
+              <label v-for="b in brands" :key="b.id" class="flex cursor-pointer items-center gap-3 text-[13px]">
+                <input type="checkbox" class="size-[18px] accent-[var(--color-primary)]" :checked="brandSel.includes(b.slug ?? b.id)" @change="toggleBrand(b.slug ?? b.id)" />
+                <span class="flex-1">{{ b.name }}</span>
+                <span class="text-[11px] text-ink-muted">{{ formatPrice(brandCounts.get(b.slug ?? b.id) ?? 0) }}</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="mt-6">
+            <legend class="text-[14px] font-black">قیمت</legend>
+            <div class="mt-3 space-y-2">
+              <label v-for="r in priceRanges" :key="r.label" class="flex cursor-pointer items-center gap-3 text-[13px]">
+                <input type="radio" name="shop-price" class="size-[18px] accent-[var(--color-primary)]" :checked="price === `${r.min}-${r.max}`" @change="update({ price: `${r.min}-${r.max}` })" />
+                {{ r.label }}
+              </label>
+              <button v-if="price" type="button" class="text-[12px] font-bold text-primary" @click="update({ price: undefined })">همهٔ قیمت‌ها</button>
+            </div>
+          </fieldset>
+
+          <div class="mt-6 space-y-3 border-t border-line pt-5">
+            <label class="flex cursor-pointer items-center justify-between text-[13px] font-medium">
+              فقط کالاهای موجود
+              <input type="checkbox" role="switch" class="peer sr-only" :checked="inStock" @change="update({ stock: inStock ? undefined : '1' })" />
+              <span class="relative h-6 w-11 rounded-full bg-mist-strong transition peer-checked:bg-primary peer-focus-visible:ring-2 peer-focus-visible:ring-accent after:absolute after:top-1 after:right-1 after:size-4 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:-translate-x-5" aria-hidden="true" />
+            </label>
+            <label class="flex cursor-pointer items-center justify-between text-[13px] font-medium">
+              فقط کالاهای تخفیف‌دار
+              <input type="checkbox" role="switch" class="peer sr-only" :checked="onlyOff" @change="update({ off: onlyOff ? undefined : '1' })" />
+              <span class="relative h-6 w-11 rounded-full bg-mist-strong transition peer-checked:bg-primary peer-focus-visible:ring-2 peer-focus-visible:ring-accent after:absolute after:top-1 after:right-1 after:size-4 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:-translate-x-5" aria-hidden="true" />
+            </label>
+          </div>
+          <button type="button" class="mt-6 h-12 w-full rounded-control bg-primary text-[14px] font-bold text-on-primary lg:hidden" @click="drawer = false">
+            نمایش {{ formatPrice(sorted.length) }} کالا
+          </button>
+        </aside>
+      </div>
+
+      <!-- results -->
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-3 rounded-card bg-surface p-2 shadow-soft ring-1 ring-line/60 md:p-3">
+          <button type="button" class="flex h-10 items-center gap-2 rounded-chip bg-mist px-4 text-[13px] font-bold lg:hidden" @click="drawer = true">
+            <AppIcon name="filter" :size="18" /> فیلترها
+            <span v-if="chips.length" class="grid size-5 place-items-center rounded-full bg-primary text-[11px] text-on-primary">{{ formatPrice(chips.length) }}</span>
+          </button>
+          <span class="hidden items-center gap-1.5 ps-2 text-[13px] font-bold md:flex"><AppIcon name="sort" :size="18" /> مرتب‌سازی:</span>
+          <div class="hidden flex-wrap gap-1 md:flex" role="group" aria-label="مرتب‌سازی">
+            <button
+              v-for="s in sorts"
+              :key="s.value"
+              type="button"
+              class="h-9 rounded-chip px-3.5 text-[13px] transition"
+              :class="sort === s.value ? 'bg-primary font-bold text-on-primary' : 'text-ink-muted hover:bg-mist hover:text-ink'"
+              :aria-pressed="sort === s.value"
+              @click="update({ sort: s.value === 'sold' ? undefined : s.value })"
+            >
+              {{ s.label }}
+            </button>
+          </div>
+          <label class="md:hidden">
+            <span class="sr-only">مرتب‌سازی</span>
+            <select class="h-10 rounded-chip bg-mist px-3 text-[13px] outline-none" :value="sort" @change="update({ sort: ($event.target as HTMLSelectElement).value === 'sold' ? undefined : ($event.target as HTMLSelectElement).value })">
+              <option v-for="s in sorts" :key="s.value" :value="s.value">{{ s.label }}</option>
+            </select>
+          </label>
+          <p class="ms-auto pe-2 text-[12px] text-ink-muted md:text-[13px]" aria-live="polite">{{ formatPrice(sorted.length) }} کالا</p>
+        </div>
+
+        <ul v-if="chips.length" class="mt-4 flex flex-wrap gap-2">
+          <li v-for="c in chips" :key="c.label">
+            <button type="button" class="flex h-8 items-center gap-1.5 rounded-full bg-primary-pale px-3 text-[12px] font-medium text-primary-deep transition hover:bg-primary hover:text-on-primary" :aria-label="`حذف فیلتر ${c.label}`" @click="c.clear()">
+              {{ c.label }} <AppIcon name="close" :size="14" />
+            </button>
+          </li>
+        </ul>
+
+        <template v-if="visible.length">
+          <ul class="mt-5 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:gap-5 md:grid-cols-3 xl:gap-6">
+            <li v-for="p in visible" :key="p.id"><ProductCard :product="p" elevated /></li>
+          </ul>
+          <PageNav v-model="page" :pages="pages" class="mt-10" />
+        </template>
+        <EmptyState v-else icon="search" :title="emptyTitle" :text="emptyText" class="mt-5" />
+        <div v-if="!visible.length && chips.length" class="mt-4 text-center">
+          <button type="button" class="h-11 rounded-control bg-accent px-6 text-[13px] font-bold text-on-accent" @click="clearAll">حذف همهٔ فیلترها</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</template>

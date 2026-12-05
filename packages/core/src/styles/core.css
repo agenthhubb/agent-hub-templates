@@ -1,0 +1,152 @@
+/*
+ * @templates/core — shared CSS for every template.
+ * Import after `@import "tailwindcss";` in the template's main.css.
+ *
+ * Theme values arrive as --theme-* custom properties (see theme.ts) and are
+ * bridged into Tailwind colours, so `bg-primary`, `text-ink-muted`,
+ * `bg-primary/40` follow the active theme at runtime.
+ */
+
+/* core components use utilities too */
+@source "../";
+
+@theme inline {
+  --color-primary: var(--theme-primary);
+  --color-on-primary: var(--theme-on-primary);
+  --color-accent: var(--theme-accent);
+  --color-on-accent: var(--theme-on-accent);
+  --color-ink: var(--theme-ink);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-canvas: var(--theme-canvas);
+  --color-surface: var(--theme-surface);
+  --color-highlight: var(--theme-highlight);
+  --color-rating: var(--theme-rating);
+
+  /* derived from primary + canvas, so one colour re-tints the whole page */
+  --color-tint: var(--theme-tint-bg);
+  --color-tint-soft: var(--theme-tint-soft);
+  --color-primary-soft: var(--theme-primary-soft);
+  --color-primary-muted: var(--theme-primary-muted);
+
+  --font-sans: var(--theme-font), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  /* neutral fallbacks until the theme is applied */
+  --theme-primary: #222222;
+  --theme-on-primary: #ffffff;
+  --theme-accent: #555555;
+  --theme-on-accent: #ffffff;
+  --theme-ink: #111111;
+  --theme-ink-muted: #8a8a8a;
+  --theme-canvas: #ffffff;
+  --theme-surface: #ffffff;
+  --theme-highlight: #9ca0fc;
+  --theme-rating: #fb7687;
+  --theme-radius-scale: 1;
+  --theme-font: system-ui;
+  --theme-font-features: normal;
+  --theme-tint-amount: 19%;
+
+  /* layout */
+  --page-max: 80rem;
+  --page-gutter: 1rem;
+  --block-gap-sm: 2rem;
+  --block-gap-md: 3.5rem;
+  --block-gap-lg: 5rem;
+}
+
+:root,
+[data-theme-scope] {
+  --theme-tint-bg: color-mix(in srgb, var(--theme-primary) var(--theme-tint-amount), var(--theme-canvas));
+  --theme-tint-soft: color-mix(in srgb, var(--theme-primary) calc(var(--theme-tint-amount) * 0.72), var(--theme-canvas));
+  --theme-primary-soft: color-mix(in srgb, var(--theme-primary) 38%, var(--theme-canvas));
+  --theme-primary-muted: color-mix(in srgb, var(--theme-primary) 70%, var(--theme-canvas));
+}
+
+/* Gutters: fluid up to 2xl, then a fixed, centred container (see page-container). */
+@media (width >= 40rem) {
+  :root { --page-gutter: 1.5rem; }
+}
+@media (width >= 48rem) {
+  :root { --page-gutter: 2rem; }
+}
+@media (width >= 64rem) {
+  :root { --page-gutter: 2.5rem; }
+}
+@media (width >= 80rem) {
+  :root { --page-gutter: calc(25vw - 16rem); }
+}
+@media (width >= 96rem) {
+  :root { --page-gutter: calc((100vw - var(--page-max)) / 2); }
+}
+
+@utility page-container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+
+  @media (width >= 96rem) {
+    max-width: var(--page-max);
+    padding-inline: 0;
+  }
+}
+
+/* pull a horizontal scroller out to the viewport edge while keeping content aligned */
+@utility bleed-x {
+  margin-inline: calc(var(--page-gutter) * -1);
+  padding-inline: var(--page-gutter);
+  scroll-padding-inline: var(--page-gutter);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* fieldsets default to min-inline-size: min-content, so a scrolling row inside one widens the page */
+  fieldset {
+    min-inline-size: 0;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: var(--theme-font-features);
+    color: var(--color-ink);
+    background: var(--color-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+@layer components {
+  .block-frame--space-none { padding-block: 0; }
+  .block-frame--space-sm { padding-block: calc(var(--block-gap-sm) / 2); }
+  .block-frame--space-md { padding-block: calc(var(--block-gap-md) / 2); }
+  .block-frame--space-lg { padding-block: calc(var(--block-gap-lg) / 2); }
+
+  .block-frame--surface-tint { background-color: var(--color-tint); }
+
+  .block-frame--editing { position: relative; }
+  .block-frame--editing:hover {
+    outline: 2px dashed var(--color-accent);
+    outline-offset: -2px;
+    cursor: pointer;
+  }
+}

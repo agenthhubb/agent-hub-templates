@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" overflow="hidden" viewBox="0 0 400 250" fill="none">
+  <rect width="400" height="250" fill="#f6bd3a"/>
+  <circle cx="320" cy="40" r="90" fill="#f9cf5d"/>
+  <circle cx="60" cy="230" r="70" fill="#eeac22"/>
+  <!-- bags -->
+  <path d="M96 96H178L188 214H86Z" fill="#26272b"/>
+  <path d="M118 96C118 74 156 74 156 96" stroke="#26272b" stroke-width="7" fill="none"/>
+  <path d="M96 96H178L180 116H94Z" fill="#000" opacity=".25"/>
+  <path d="M160 118H246L256 220H150Z" fill="#c98f52"/>
+  <path d="M182 118C182 94 224 94 224 118" stroke="#a46f38" stroke-width="7" fill="none"/>
+  <path d="M160 118H246L247 132H159Z" fill="#000" opacity=".12"/>
+  <path d="M228 140H300L308 222H220Z" fill="#fff4dd"/>
+  <path d="M246 140C246 120 282 120 282 140" stroke="#e5d2ae" stroke-width="7" fill="none"/>
+  <!-- sunglasses -->
+  <g transform="translate(250 62) rotate(-12)">
+    <path d="M0 6H44C47 6 48 9 47 12L44 26C42 34 36 38 28 38H16C8 38 3 33 1 25Z" fill="#17181b"/>
+    <path d="M100 6H56C53 6 52 9 53 12L56 26C58 34 64 38 72 38H84C92 38 97 33 99 25Z" fill="#17181b"/>
+    <path d="M46 10C49 4 51 4 54 10" stroke="#17181b" stroke-width="4"/>
+    <path d="M10 30L24 10H28L14 30ZM64 30L78 10H82L68 30Z" fill="#fff" opacity=".25"/>
+  </g>
+  <path d="M60 50l6 12 12 6-12 6-6 12-6-12-12-6 12-6Z" fill="#fff"/>
+  <path d="M340 160l4 8 8 4-8 4-4 8-4-8-8-4 8-4Z" fill="#fff"/>
+</svg>

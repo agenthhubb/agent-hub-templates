@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" overflow="hidden" viewBox="0 0 400 250" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0f2"/><stop offset="1" stop-color="#d9f3ff"/></linearGradient>
+    <clipPath id="l"><circle cx="230" cy="130" r="72"/></clipPath>
+  </defs>
+  <rect width="400" height="250" fill="url(#sky)"/>
+  <circle cx="80" cy="70" r="34" fill="#ffd34d"/>
+  <circle cx="80" cy="70" r="48" fill="#ffd34d" opacity=".3"/>
+  <path d="M0 200C80 180 140 214 220 198C300 182 340 204 400 196V250H0Z" fill="#2f9fd0"/>
+  <path d="M0 214C90 196 150 228 230 212C310 196 350 218 400 210" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+  <g stroke="#ffd34d" stroke-width="4" stroke-linecap="round"><path d="M118 92L158 112M118 104L158 132M112 116L158 152"/></g>
+  <g clip-path="url(#l)">
+    <rect x="150" y="50" width="80" height="170" fill="#ffffff" fill-opacity=".35"/>
+    <rect x="230" y="50" width="80" height="170" fill="#1d3a4a" fill-opacity=".7"/>
+    <g stroke="#fff" stroke-opacity=".25" stroke-width="3"><path d="M240 60v140M254 60v140M268 60v140M282 60v140M296 60v140"/></g>
+  </g>
+  <circle cx="230" cy="130" r="72" stroke="#17181b" stroke-width="10"/>
+  <path d="M302 126L360 112" stroke="#17181b" stroke-width="10" stroke-linecap="round"/>
+</svg>

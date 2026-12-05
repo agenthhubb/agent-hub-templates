@@ -1,0 +1,195 @@
+@import "tailwindcss";
+@import "@templates/core/styles/core.css";
+
+/*
+ * template-2 "موبایل مارکت" — red & navy electronics store.
+ * Colours come from the active theme (src/theme/presets.ts); everything else is
+ * derived here with color-mix so a single primary colour re-tints the template.
+ * Every radius is multiplied by the theme's `radius`.
+ */
+@theme inline {
+  --radius-hero: calc(3rem * var(--theme-radius-scale));      /* hero & app-download shapes (48px) */
+  --radius-panel: calc(1.75rem * var(--theme-radius-scale));  /* banners, big cards (28px) */
+  --radius-tile: calc(1.5rem * var(--theme-radius-scale));    /* category tiles (24px) */
+  --radius-card: calc(1.125rem * var(--theme-radius-scale));  /* product / service cards (18px) */
+  --radius-control: calc(0.875rem * var(--theme-radius-scale)); /* buttons, inputs (14px) */
+  --radius-chip: calc(0.625rem * var(--theme-radius-scale));  /* small boxes (10px) */
+
+  --color-primary-deep: var(--t2-primary-deep);
+  --color-primary-pale: var(--t2-primary-pale);
+  --color-espresso: var(--t2-espresso);
+  --color-mist: var(--t2-mist);
+  --color-mist-strong: var(--t2-mist-strong);
+  --color-line: var(--t2-line);
+
+  --shadow-card: 0 14px 40px -18px rgb(0 0 0 / 0.12);
+  --shadow-soft: 0 8px 30px -10px rgb(0 0 0 / 0.07);
+  --shadow-float: 0 24px 60px -24px rgb(0 0 0 / 0.25);
+}
+
+:root,
+[data-theme-scope] {
+  /* darker red of the hero gradient, emphasis text on red */
+  --t2-primary-deep: color-mix(in srgb, var(--theme-primary) 76%, #000);
+  /* soft pink of category pills */
+  --t2-primary-pale: color-mix(in srgb, var(--theme-primary) 13%, var(--theme-surface));
+  /* near-black maroon of "view more" buttons and the selected tab */
+  --t2-espresso: color-mix(in srgb, var(--theme-primary) 15%, #0b0000);
+  /* light grey sections and tiles; the theme's tint warms them */
+  --t2-mist: color-mix(in srgb, var(--theme-primary) var(--theme-tint-amount), color-mix(in srgb, var(--theme-ink) 3%, var(--theme-canvas)));
+  --t2-mist-strong: color-mix(in srgb, var(--theme-ink) 6%, var(--theme-surface));
+  --t2-line: color-mix(in srgb, var(--theme-ink) 8%, var(--theme-surface));
+}
+
+:root {
+  /* content is 1320px wide on a 1440 screen, then held at 82.5rem */
+  --page-max: 82.5rem;
+
+  --block-gap-sm: 2rem;
+  --block-gap-md: 3.5rem;
+  --block-gap-lg: 4.5rem;
+}
+
+@media (width >= 64rem) {
+  :root {
+    --page-gutter: max(2.5rem, calc((100vw - var(--page-max)) / 2));
+  }
+}
+
+@media (width >= 48rem) {
+  :root {
+    --block-gap-sm: 3rem;
+    --block-gap-md: 5rem;
+    --block-gap-lg: 6.5rem;
+  }
+}
+
+@media (width >= 80rem) {
+  :root {
+    --block-gap-sm: 3.5rem;
+    --block-gap-md: 6rem;
+    --block-gap-lg: 8rem;
+  }
+}
+
+.block-frame--surface-tint {
+  background-color: var(--color-mist);
+}
+
+/* Mixed-weight titles: "**پرفروش** ترین ها". Blocks set --emphasis to colour the bold words. */
+.rich-strong {
+  font-weight: 900;
+  color: var(--emphasis, inherit);
+}
+
+/* Soft topographic lines on the promo banners (white, drawn over the banner colour) */
+@utility topo-lines {
+  background-image: url("/media/decor/topo.svg");
+  background-size: 520px auto;
+  background-repeat: no-repeat;
+}
+
+/* Inputs, selects and textareas of every form block. */
+@utility field-control {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  border-radius: calc(0.75rem * var(--theme-radius-scale));
+  background: var(--t2-mist);
+  padding: 0.8rem 1.1rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--theme-ink);
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  transition: outline-color 0.15s ease, background-color 0.15s ease;
+
+  &::placeholder {
+    color: var(--theme-ink-muted);
+    opacity: 0.85;
+  }
+  &:focus {
+    outline-color: var(--theme-accent);
+    background: var(--theme-surface);
+  }
+  &[aria-invalid="true"] {
+    outline-color: #e0243e;
+  }
+}
+
+/* Gentle float for hero products; off for reduced motion */
+@keyframes t2-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@utility animate-float {
+  animation: t2-float 6s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Article text from <ProseText> */
+.prose-article {
+  font-size: 0.9375rem;
+  line-height: 2.15;
+  color: color-mix(in srgb, var(--theme-ink) 80%, var(--theme-canvas));
+
+  & > * + * {
+    margin-top: 1.25rem;
+  }
+  & h2 {
+    margin-top: 2.5rem;
+    font-size: 1.3rem;
+    line-height: 1.7;
+    font-weight: 800;
+    color: var(--theme-ink);
+  }
+  & h3 {
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--theme-ink);
+  }
+  & ul {
+    display: grid;
+    gap: 0.6rem;
+  }
+  & li {
+    position: relative;
+    padding-inline-start: 1.5rem;
+  }
+  & li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0.15rem;
+    top: 0.8em;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    border: 2px solid var(--theme-highlight);
+    background: color-mix(in srgb, var(--theme-highlight) 30%, transparent);
+  }
+  & blockquote {
+    border-inline-start: 4px solid var(--theme-primary);
+    border-radius: 0.75rem;
+    background: var(--t2-mist);
+    padding: 1rem 1.25rem;
+    font-weight: 500;
+    color: var(--theme-ink);
+  }
+  & strong {
+    font-weight: 800;
+    color: var(--theme-ink);
+  }
+}
+
+@media (width >= 48rem) {
+  .prose-article {
+    font-size: 1rem;
+  }
+  .prose-article h2 {
+    font-size: 1.45rem;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "templates",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "_starter",
+    "template-*"
+  ],
+  "scripts": {
+    "new": "bun scripts/new-template.ts",
+    "dev": "bun scripts/run.ts dev",
+    "build": "bun scripts/run.ts build",
+    "preview": "bun scripts/run.ts preview",
+    "typecheck": "bun scripts/run.ts typecheck"
+  }
+}

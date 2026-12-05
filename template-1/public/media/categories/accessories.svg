@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" overflow="hidden" viewBox="0 0 200 180" fill="none">
+  <defs>
+    <linearGradient id="case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4d55"/><stop offset="1" stop-color="#17181c"/></linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5c606a"/><stop offset="1" stop-color="#25262b"/></linearGradient>
+    <linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9f3ff" stop-opacity=".7"/><stop offset="1" stop-color="#9cc4ea" stop-opacity=".35"/></linearGradient>
+  </defs>
+  <!-- case -->
+  <path d="M20 108L150 64L196 92L66 144Z" fill="url(#lid)"/>
+  <path d="M20 108L66 144L66 170L20 132Z" fill="#111215"/>
+  <path d="M66 144L196 92V118L66 170Z" fill="url(#case)"/>
+  <path d="M24 110L150 68" stroke="#7b808c" stroke-width="1.5" opacity=".6"/>
+  <path d="M90 142L172 110" stroke="#000" stroke-opacity=".35" stroke-width="2"/>
+  <text x="120" y="124" font-family="Arial, sans-serif" font-size="9" fill="#9aa0ab" transform="rotate(-21 120 124)" letter-spacing="2">OPTIC</text>
+  <!-- glasses resting on the case -->
+  <g transform="rotate(-18 110 70)">
+    <path d="M44 58H96C99 58 101 61 100 64L96 84C94 94 86 100 76 100H62C52 100 46 94 44 84L42 64C42 60 43 58 44 58Z" fill="url(#lens)" stroke="#1b1b1d" stroke-width="5"/>
+    <path d="M168 58H116C113 58 111 61 112 64L116 84C118 94 126 100 136 100H150C160 100 166 94 168 84L170 64C170 60 169 58 168 58Z" fill="url(#lens)" stroke="#1b1b1d" stroke-width="5"/>
+    <path d="M100 62C104 56 108 56 112 62" stroke="#1b1b1d" stroke-width="4"/>
+    <path d="M42 62L26 58M170 62L186 58" stroke="#1b1b1d" stroke-width="4" stroke-linecap="round"/>
+    <path d="M56 92L72 64H78L62 92ZM128 92L144 64H150L134 92Z" fill="#fff" opacity=".55"/>
+  </g>
+</svg>

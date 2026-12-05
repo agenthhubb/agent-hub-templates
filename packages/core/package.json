@@ -1,0 +1,16 @@
+{
+  "name": "@templates/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared runtime for website-builder templates: block registry, renderer, theming, catalog helpers.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles/core.css": "./src/styles/core.css",
+    "./styles/fonts/iranyekanx.css": "./src/styles/fonts/iranyekanx.css"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0",
+    "vue-router": ">=4.4.0"
+  }
+}

@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@import "@templates/core/styles/core.css";
+
+/*
+ * template-1 "آی شاپ" — sunny eyewear store.
+ * Colours come from the active theme (src/theme/presets.ts). Every radius below
+ * is multiplied by the theme's `radius`, so the builder can square or soften
+ * the whole template with one slider.
+ */
+@theme inline {
+  --radius-panel: calc(3.5rem * var(--theme-radius-scale));   /* big yellow panels (56px) */
+  --radius-promo: calc(3rem * var(--theme-radius-scale));     /* hero promo card (48px) */
+  --radius-pill: calc(3.5rem * var(--theme-radius-scale));    /* category & review pills */
+  --radius-card: calc(1.25rem * var(--theme-radius-scale));   /* product / post cards (20px) */
+  --radius-media: calc(1.125rem * var(--theme-radius-scale)); /* image boxes inside cards (18px) */
+  --radius-control: calc(1rem * var(--theme-radius-scale));   /* carousel arrows, inputs (16px) */
+  --radius-chip: calc(0.75rem * var(--theme-radius-scale));   /* small square buttons (12px) */
+
+  --color-primary-deep: var(--t1-primary-deep);
+  --color-primary-line: var(--t1-primary-line);
+
+  --shadow-card: 0 22px 44px -30px var(--t1-shadow);
+  --shadow-float: 0 18px 40px -22px rgb(0 0 0 / 0.18);
+  --shadow-soft: 0 10px 30px -12px rgb(0 0 0 / 0.08);
+}
+
+:root {
+  --t1-primary-deep: color-mix(in srgb, var(--theme-primary) 72%, var(--theme-ink));
+  --t1-primary-line: color-mix(in srgb, var(--theme-primary) 86%, var(--theme-ink));
+  --t1-shadow: color-mix(in srgb, var(--theme-primary) 70%, transparent);
+
+  --block-gap-sm: 2.5rem;
+  --block-gap-md: 4rem;
+  --block-gap-lg: 5rem;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --block-gap-sm: 3.5rem;
+    --block-gap-md: 5.5rem;
+    --block-gap-lg: 7rem;
+  }
+}
+
+@media (width >= 80rem) {
+  :root {
+    --block-gap-sm: 5rem;
+    --block-gap-md: 7.5rem;
+    --block-gap-lg: 9rem;
+  }
+}
+
+/* Mixed-weight titles: "**پرفروش** ترین ها" */
+.rich-strong {
+  font-weight: 900;
+}
+
+/*
+ * The cream surface starts with a soft, cloudy edge (see design) — drawn as a
+ * blurred mask so it follows the theme's tint.
+ */
+.block-frame--surface-tint.block-frame--surface-start {
+  position: relative;
+  isolation: isolate;
+  background: none;
+}
+
+.block-frame--surface-tint.block-frame--surface-start::before {
+  --wave-height: clamp(3rem, 7vw, 6.5rem);
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 140' preserveAspectRatio='none'%3E%3Cfilter id='b' x='-5%25' y='-50%25' width='110%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='7'/%3E%3C/filter%3E%3Cpath filter='url(%23b)' d='M-40 160V86C40 60 130 52 220 70C300 86 360 102 450 86C560 66 620 40 740 48C860 56 900 92 1020 88C1130 84 1200 40 1310 44C1380 46 1430 64 1480 76V160Z'/%3E%3C/svg%3E");
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--color-tint);
+  mask:
+    var(--wave) top / 100% var(--wave-height) no-repeat,
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--wave-height) + 1px) no-repeat;
+}
+
+/* gentle floating for decorative 3D objects; off for reduced motion */
+@keyframes t1-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -8px, 0) rotate(-4deg); }
+}
+
+@keyframes t1-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+@utility animate-float {
+  animation: t1-float 6s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility animate-twinkle {
+  animation: t1-twinkle 3.2s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Inputs, selects and textareas of every form block (checkout, login, contact, booking). */
+@utility field-control {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  border-radius: calc(1rem * var(--theme-radius-scale));
+  background: var(--theme-tint-soft);
+  padding: 0.8rem 1.1rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--theme-ink);
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  transition: outline-color 0.15s ease, background-color 0.15s ease;
+
+  &::placeholder {
+    color: var(--theme-ink-muted);
+    opacity: 0.8;
+  }
+  &:focus {
+    outline-color: var(--theme-primary);
+    background: var(--theme-surface);
+  }
+  &[aria-invalid="true"] {
+    outline-color: #e0484e;
+  }
+}
+
+/* Article text from <ProseText> */
+.prose-article {
+  font-size: 0.9375rem;
+  line-height: 2.15;
+  color: color-mix(in srgb, var(--theme-ink) 82%, var(--theme-canvas));
+
+  & > * + * {
+    margin-top: 1.25rem;
+  }
+  & h2 {
+    margin-top: 2.5rem;
+    font-size: 1.3rem;
+    line-height: 1.7;
+    font-weight: 800;
+    color: var(--theme-ink);
+  }
+  & h3 {
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--theme-ink);
+  }
+  & ul {
+    display: grid;
+    gap: 0.6rem;
+  }
+  & li {
+    position: relative;
+    padding-inline-start: 1.5rem;
+  }
+  & li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0.2rem;
+    top: 0.85em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--theme-primary);
+  }
+  & blockquote {
+    border-inline-start: 4px solid var(--theme-primary);
+    border-radius: 0.75rem;
+    background: var(--theme-tint-soft);
+    padding: 1rem 1.25rem;
+    font-weight: 500;
+    color: var(--theme-ink);
+  }
+  & strong {
+    font-weight: 800;
+    color: var(--theme-ink);
+  }
+}
+
+@media (width >= 48rem) {
+  .prose-article {
+    font-size: 1rem;
+  }
+  .prose-article h2 {
+    font-size: 1.45rem;
+  }
+}

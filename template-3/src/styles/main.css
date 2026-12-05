@@ -1,0 +1,212 @@
+@import "tailwindcss";
+@import "@templates/core/styles/core.css";
+
+/*
+ * template-3 "همه‌کالا" — red multi-category store (digital, fashion, home, beauty).
+ * Colours come from the active theme (src/theme/presets.ts); every soft shade is
+ * derived here with color-mix, so changing `primary` re-tints the whole template.
+ * Every radius is multiplied by the theme's `radius`.
+ */
+@theme inline {
+  --radius-hero: calc(2rem * var(--theme-radius-scale));      /* hero banner, red panels (32px) */
+  --radius-panel: calc(1.75rem * var(--theme-radius-scale));  /* banners, offer card, footer (28px) */
+  --radius-card: calc(1.5rem * var(--theme-radius-scale));    /* product / post / review cards (24px) */
+  --radius-tile: calc(1.25rem * var(--theme-radius-scale));   /* image boxes inside cards (20px) */
+  --radius-control: calc(0.875rem * var(--theme-radius-scale)); /* square buttons, inputs (14px) */
+  --radius-chip: calc(0.625rem * var(--theme-radius-scale));  /* digit boxes, small badges (10px) */
+
+  --color-primary-deep: var(--t3-primary-deep);
+  --color-primary-pale: var(--t3-primary-pale);
+  --color-primary-soft: var(--t3-primary-soft);
+  --color-espresso: var(--t3-espresso);
+  --color-mist: var(--t3-mist);
+  --color-mist-strong: var(--t3-mist-strong);
+  --color-smoke: var(--t3-smoke);
+  --color-line: var(--t3-line);
+  --color-line-strong: var(--t3-line-strong);
+  --color-success: var(--t3-success);
+  --color-success-pale: var(--t3-success-pale);
+
+  --shadow-card: 0 12px 34px -14px rgb(0 0 0 / 0.14);
+  --shadow-soft: 0 6px 24px -8px rgb(0 0 0 / 0.08);
+  --shadow-float: 0 24px 60px -24px rgb(0 0 0 / 0.25);
+  --shadow-header: 0 10px 30px -18px rgb(0 0 0 / 0.18);
+  --shadow-red: 0 10px 22px -8px color-mix(in srgb, var(--theme-primary) 70%, transparent);
+}
+
+:root,
+[data-theme-scope] {
+  /* pressed/hover red */
+  --t3-primary-deep: color-mix(in srgb, var(--theme-primary) 82%, #000);
+  /* pale pink of the fashion banner and the "everything" banner */
+  --t3-primary-pale: color-mix(in srgb, var(--theme-primary) 22%, var(--theme-surface));
+  /* light pink of the hero pager */
+  --t3-primary-soft: color-mix(in srgb, var(--theme-accent) 55%, var(--theme-surface));
+  /* near-black of selected chips, tooltips */
+  --t3-espresso: color-mix(in srgb, var(--theme-ink) 92%, var(--theme-primary));
+  /* light grey bars: footer strip, tab bar, inputs; the theme's tint warms them */
+  --t3-mist: color-mix(in srgb, var(--theme-primary) var(--theme-tint-amount), color-mix(in srgb, var(--theme-ink) 4%, var(--theme-surface)));
+  --t3-mist-strong: color-mix(in srgb, var(--theme-ink) 8%, var(--theme-surface));
+  /* grey of the "newest phones" banner and the "view all" pill */
+  --t3-smoke: color-mix(in srgb, var(--theme-ink) 17%, var(--theme-surface));
+  --t3-line: color-mix(in srgb, var(--theme-ink) 9%, var(--theme-surface));
+  --t3-line-strong: color-mix(in srgb, var(--theme-ink) 17%, var(--theme-surface));
+  /* "I recommend it", in stock */
+  --t3-success: #2f9e44;
+  --t3-success-pale: color-mix(in srgb, #2f9e44 16%, var(--theme-surface));
+}
+
+:root {
+  /* content is 1312px wide on a 1440 screen, then held at 82rem */
+  --page-max: 82rem;
+
+  --block-gap-sm: 1.75rem;
+  --block-gap-md: 3rem;
+  --block-gap-lg: 4rem;
+}
+
+@media (width >= 64rem) {
+  :root {
+    --page-gutter: max(2.5rem, calc((100vw - var(--page-max)) / 2));
+  }
+}
+
+@media (width >= 48rem) {
+  :root {
+    --block-gap-sm: 2.5rem;
+    --block-gap-md: 4rem;
+    --block-gap-lg: 5.5rem;
+  }
+}
+
+@media (width >= 80rem) {
+  :root {
+    --block-gap-sm: 3rem;
+    --block-gap-md: 4.5rem;
+    --block-gap-lg: 6.5rem;
+  }
+}
+
+body {
+  background: var(--theme-canvas);
+}
+
+.block-frame--surface-tint {
+  background-color: var(--color-mist);
+}
+
+/* Mixed-weight titles: "**پرفروش** ترین ها". Blocks set --emphasis to colour the bold words. */
+.rich-strong {
+  font-weight: 900;
+  color: var(--emphasis, inherit);
+}
+
+/* Inputs, selects and textareas of every form block. */
+@utility field-control {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  border-radius: calc(0.875rem * var(--theme-radius-scale));
+  border: 1.5px solid var(--t3-line-strong);
+  background: var(--theme-surface);
+  padding: 0.8rem 1.1rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--theme-ink);
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  transition: outline-color 0.15s ease, background-color 0.15s ease;
+
+  &::placeholder {
+    color: var(--theme-ink-muted);
+    opacity: 0.85;
+  }
+  &:focus {
+    outline-color: var(--theme-primary);
+    border-color: transparent;
+  }
+  &[aria-invalid="true"] {
+    outline-color: #e0243e;
+  }
+}
+
+/* Gentle float for hero products; off for reduced motion */
+@keyframes t3-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@utility animate-float {
+  animation: t3-float 6s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Article text from <ProseText> */
+.prose-article {
+  font-size: 0.9375rem;
+  line-height: 2.15;
+  color: color-mix(in srgb, var(--theme-ink) 80%, var(--theme-canvas));
+
+  & > * + * {
+    margin-top: 1.25rem;
+  }
+  & h2 {
+    margin-top: 2.5rem;
+    font-size: 1.3rem;
+    line-height: 1.7;
+    font-weight: 800;
+    color: var(--theme-ink);
+  }
+  & h3 {
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--theme-ink);
+  }
+  & ul {
+    display: grid;
+    gap: 0.6rem;
+  }
+  & li {
+    position: relative;
+    padding-inline-start: 1.5rem;
+  }
+  & li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0.15rem;
+    top: 0.8em;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--theme-primary);
+  }
+  & blockquote {
+    border-inline-start: 4px solid var(--theme-primary);
+    border-radius: 0.75rem;
+    background: var(--t3-mist);
+    padding: 1rem 1.25rem;
+    font-weight: 500;
+    color: var(--theme-ink);
+  }
+  & strong {
+    font-weight: 800;
+    color: var(--theme-ink);
+  }
+}
+
+@media (width >= 48rem) {
+  .prose-article {
+    font-size: 1rem;
+  }
+  .prose-article h2 {
+    font-size: 1.45rem;
+  }
+}
+
+/* Latin model names keep Latin digits (see <MixedText>) */
+.latin-digits {
+  font-feature-settings: normal;
+}

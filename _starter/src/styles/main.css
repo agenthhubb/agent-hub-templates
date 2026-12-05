@@ -1,0 +1,16 @@
+@import "tailwindcss";
+@import "@templates/core/styles/core.css";
+
+/*
+ * Template-only tokens. Colours come from the theme (src/theme/presets.ts);
+ * radii scale with the theme's `radius`.
+ */
+@theme inline {
+  --radius-card: calc(1.25rem * var(--theme-radius-scale));
+  --radius-panel: calc(2.5rem * var(--theme-radius-scale));
+  --radius-control: calc(0.875rem * var(--theme-radius-scale));
+}
+
+.rich-strong {
+  font-weight: 900;
+}

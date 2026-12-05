@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none"><defs><linearGradient id="btbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2344e"/><stop offset="1" stop-color="#7a0a1c"/></linearGradient><linearGradient id="bt-w-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6f3f7"/><stop offset="0.45" stop-color="#4fb3c9"/><stop offset="1" stop-color="#0b4258"/></linearGradient><linearGradient id="bt-w-rib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8fd9e8"/></linearGradient><clipPath id="bt-screen"><rect x="7.7" y="7.7" width="154.7" height="334.7" rx="20.4"/></clipPath><linearGradient id="bt-glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.22"/><stop offset="0.35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><rect width="1200" height="750" fill="url(#btbg)"/>
+<circle cx="860" cy="380" r="250" fill="#fff" opacity=".08"/>
+<g transform="translate(240 190) rotate(-8) scale(1.15)"><rect width="170" height="350" rx="25.5" fill="#25262b"/>
+<rect x="2" y="2" width="165.9" height="345.9" rx="24.2" fill="#0b0c0f"/>
+<g clip-path="url(#bt-screen)"><g transform="translate(7.7 7.7)"><rect width="154.7" height="334.7" fill="url(#bt-w-wall)"/><path d="M-15.5 40.2 C46.4 6.7 92.8 117.1 170.2 66.9 L170.2 100.4 C92.8 170.7 46.4 26.8 -15.5 73.6 Z" fill="url(#bt-w-rib)" opacity="0.9"/><path d="M-15.5 127.2 C46.4 93.7 92.8 200.8 170.2 150.6 L170.2 190.8 C92.8 265.1 46.4 117.8 -15.5 167.4 Z" fill="#1c7f99" opacity="0.8"/><path d="M-15.5 207.5 C46.4 184.1 92.8 284.5 170.2 234.3 L170.2 281.1 C92.8 359.5 46.4 212.2 -15.5 254.4 Z" fill="#0a3a52" opacity="0.85"/><path d="M-15.5 73.6 C46.4 40.2 92.8 150.6 170.2 100.4 L170.2 113.8 C92.8 172 46.4 48.2 -15.5 87 Z" fill="#ffffff" opacity="0.6"/></g></g>
+<rect x="7.7" y="7.7" width="154.7" height="334.7" rx="20.4" fill="url(#bt-glass)"/>
+<circle cx="85" cy="19.6" r="5.4" fill="#050505"/>
+<rect x="169.3" y="84" width="2.7" height="35" rx="1" fill="#25262b"/></g>
+<rect x="640" y="250" width="380" height="200" rx="40" fill="none" stroke="#fff" stroke-width="18"/>
+<rect x="1030" y="310" width="30" height="80" rx="12" fill="#fff"/>
+<rect x="672" y="282" width="110" height="136" rx="20" fill="#ffd34d"/>
+<rect x="792" y="282" width="110" height="136" rx="20" fill="#fff" opacity=".2"/>
+<path d="M850 300 L810 362 H846 L826 410 L880 340 H846 Z" fill="#fff"/></svg>

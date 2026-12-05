@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none"><defs><filter id="c-sh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter><linearGradient id="c-rg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6d2bf"/><stop offset="0.45" stop-color="#c98d73"/><stop offset="0.7" stop-color="#f1c3ad"/><stop offset="1" stop-color="#a8654d"/></linearGradient><linearGradient id="c-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#f4efe9"/><stop offset="1" stop-color="#e2dad2"/></linearGradient><linearGradient id="c-lip" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d4604f"/><stop offset="1" stop-color="#9c3226"/></linearGradient><radialGradient id="c-pow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#f3cfb2"/><stop offset="1" stop-color="#d9a487"/></radialGradient><linearGradient id="c-tube" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcdfe2"/></linearGradient></defs><ellipse cx="200" cy="330" rx="160" ry="10" fill="#000" opacity="0.18" filter="url(#c-sh)"/>
+<!-- tall foundation bottle -->
+<rect x="118" y="70" width="34" height="70" rx="4.1" fill="url(#c-rg)"/>
+<rect x="104" y="138" width="62" height="188" rx="10" fill="url(#c-glass)" stroke="#000" stroke-opacity=".08"/>
+<rect x="110" y="150" width="10" height="160" rx="5" fill="#fff" opacity=".9"/>
+<!-- lipstick -->
+<path d="M190 120 L210 108 V150 H190 Z" fill="url(#c-lip)"/>
+<rect x="186" y="148" width="28" height="44" rx="3" fill="url(#c-rg)"/>
+<rect x="182" y="190" width="36" height="134" rx="4" fill="#1b1b1d"/>
+<rect x="186" y="196" width="6" height="122" rx="3" fill="#fff" opacity=".2"/>
+<!-- second bottle (white, gold cap) -->
+<rect x="238" y="60" width="26" height="84" rx="3.1" fill="url(#c-rg)"/>
+<rect x="228" y="142" width="46" height="184" rx="8" fill="url(#c-glass)" stroke="#000" stroke-opacity=".08"/>
+<!-- slim liner -->
+<rect x="288" y="40" width="12" height="70" rx="5" fill="#1b1b1d"/>
+<rect x="287" y="108" width="14" height="218" rx="1.7" fill="url(#c-rg)"/>
+<!-- cream tube -->
+<path d="M318 130 H352 L348 316 C348 322 344 326 338 326 H332 C326 326 322 322 322 316 Z" fill="url(#c-tube)" stroke="#000" stroke-opacity=".08"/>
+<rect x="320" y="118" width="34" height="16" rx="3" fill="#e9e3dc"/>
+<!-- compact powder in front -->
+<ellipse cx="250" cy="300" rx="96" ry="34" fill="#000" opacity=".1"/>
+<ellipse cx="250" cy="292" rx="94" ry="32" fill="url(#c-rg)"/>
+<ellipse cx="250" cy="286" rx="82" ry="26" fill="url(#c-pow)"/>
+<path d="M156 258 C160 200 340 200 344 258 C338 246 300 238 250 238 C200 238 162 246 156 258 Z" fill="url(#c-rg)" opacity=".95"/>
+<ellipse cx="250" cy="246" rx="78" ry="10" fill="#fff" opacity=".35"/>
+<!-- mascara laid down -->
+<g transform="translate(60 318) rotate(-6)"><rect x="0" y="-8" width="90" height="16" rx="8" fill="#1b1b1d"/><rect x="88" y="-9" width="58" height="18" rx="6" fill="url(#c-rg)"/></g></svg>
