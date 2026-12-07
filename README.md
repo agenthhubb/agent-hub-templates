@@ -9,6 +9,7 @@ templates/
 ├─ template-1/        آی شاپ (eyewear store)
 ├─ template-2/        موبایل‌مارکت (phone & electronics store)
 ├─ template-3/        همه‌کالا (red multi-category store)
+├─ template-4/        کاج‌تک (green & orange computer, gaming and network store)
 └─ scripts/           new-template.ts, run.ts
 ```
 
@@ -187,6 +188,53 @@ A red multi-category store (digital, fashion, home and kitchen, beauty), built f
 
 **Latin model names:** the theme font draws all digits in Persian. `<MixedText>` keeps Latin runs such as «mbn112» or «EOS 2000D» in Latin digits, as the design shows them.
 
+## template-4 (کاج‌تک)
+
+A green and orange computer, gaming and network store, built from the 7 reference images. Run it with `bun run dev 4`. The store pages and flows come from template-3; the home page, header, footer and every merchandising block are new.
+
+**Pages:**
+- the same as template-3: home, shop, product, cart, checkout, wishlist, compare, login, blog, article, about, contact, faq, terms, 404 and `/blocks`
+- **services** (`/services`): the four service cards as a grid, each with its own anchor (`/services#voip`). Their buttons lead to the consultation form at `#consult`.
+
+**What is new in this design:**
+- **Header:**
+  - a white top row: logo, live search and an account circle, plus an orange cart circle showing the cart total
+  - a green nav pill: a «دسته بندی محصولات» button that opens a three-column category menu, the page links, and two phone numbers
+- **Hero:** a green slider whose bottom edge rises into a bump that holds the pager. Beside it are a «دنیای گیمینگ» card and a «فرصت خرید ویژه» countdown.
+- **Category strip:** an «دسترسی فوری به همه دسته بندی ها» bar of icon tiles with arrow buttons; the selected tile is green.
+- **Discount panel (`deal-panel`):** an orange panel of horizontal deal cards. Each card has a «فروش ویژه» timer (days : hours : minutes : seconds) and a red bar.
+- **Product panels (`product-panel`):**
+  - `tone`: `sand`, `dark` or `none`
+  - optional category tabs
+  - a pager of pills
+  - product cards with sold/left bars, a heart (wishlist) and a green basket button that adds the first colour
+- **Category showcase:** an orange feature card with the logo badge in a corner notch, next to a carousel of that category.
+- **Banners (`promo-banners`):**
+  - `trio`: three banners with a round arrow sitting in a notch on one side
+  - `duo`: two wide banners with the arrow in a notch on the top edge
+- **Brands:** wordmark circles that open `/shop?brand=`.
+- **Services (`services-section`):** coloured service cards (network design, VoIP, VPN, servers) with an icon badge in a top notch. `layout` is a carousel beside an intro text, or a grid.
+- **Footer:** a green panel with an orange social tab, link columns, trust seals and a white card holding the logo, about text, address, phones and email.
+- **Shop URL:** `?tag=` narrows the shop to a merchandising tag (e.g. `/shop?tag=stock` from the «محصولات استوک» panel). Search understands common computer spellings (موس/ماوس, گرافیک/RTX, رم/DDR5, مودم/روتر, لپ تاپ/لپ‌تاپ).
+
+**Its 33 blocks, by category:**
+- **Header and footer:** `site-header`, `site-footer`
+- **Hero and layout:** `hero-split`, `page-header`
+- **Merchandising:** `category-strip`, `deal-panel`, `product-panel`, `category-showcase`, `brand-strip`, `product-grid`
+- **Store pages:** `shop-listing`, `product-detail`, `product-info`, `cart-view`, `checkout-form`, `wishlist-grid`, `compare-table`, `auth-form`
+- **Content:** `services-section`, `services-strip`, `post-showcase`, `post-grid`, `post-article`, `testimonials`, `faq-tabs`, `about-intro`, `about-text`, `contact-details`, `rich-text`
+- **Calls to action:** `promo-banners`, `stock-notify`, `contact-cta`, `newsletter`
+
+The hero bump, the banner and service-card notches, the logo badge's corner notch and the footer's social tab are SVG paths sized from the element (`composables/notch.ts`). They keep their shape at every width and follow the theme colours.
+
+**Themes:** `forest` (the design), `ocean`, `plum`, `night` (dark).
+- `primary`: the deep green of the nav bar, hero, basket buttons and footer
+- `accent`: the orange of bars, badges, the cart and the discount panel
+- `highlight`: the sand of the newest-products panel, the gaming card and the page headers
+- derived in `main.css`: the brighter nav green, the lighter orange panel, the salmon and pale tints, grey-green bars and the deal timers' red
+
+Where the browser supports relative colours (`lab(from …)`), the gaming card, the brand circles and the timer red follow the canvas lightness. This keeps them readable on dark themes; older browsers fall back to plain `color-mix`.
+
 ## Theming
 
 The theme lives in `src/theme/presets.ts`, each preset created with `defineTheme`. A preset sets:
@@ -218,6 +266,7 @@ When the template runs inside the builder's iframe, it talks over `postMessage` 
 
 - Designed desktop-first at 1440 and checked at 375 / 768 / 1024 / 1280 / 1920 / 2560.
 - `page-container` gives fluid gutters up to 96rem (1536px). Above that, content is held in a centered 80rem container while background bands (waves, tint) still run full width.
+  - template-4 overrides this with a fixed 83rem container. Content is 1328px wide at 1440, as in its design, and stays that wide on larger screens.
 - `bleed-x` lets carousels scroll to the screen edge.
 
 ## Adding the next template
@@ -238,3 +287,8 @@ When the template runs inside the builder's iframe, it talks over `postMessage` 
 - **template-3 images:** all product, hero, banner, blog, service-icon and trust-seal art is original SVG drawn for this template. Product names, prices, reviews and the contact details (`info@shop.example`, phone numbers, address) are demo data.
   - The store name «همه‌کالا» is a placeholder: the design only says «لوگو».
   - The «۱ روز گذشته» price-update line is a block setting (`priceNote`), not live data. Connect it to the store's real price history or clear it.
+- **template-4 images:** all product, hero, banner, category, service, blog and trust-seal art is original SVG drawn for this template.
+  - The store name «کاج‌تک» and its pine logo are placeholders made for this template. Each one is a setting.
+  - The brand circles are plain text wordmarks, not the brands' official logos.
+  - Product names, prices, stock counts and reviews are demo data. So are the contact details (`info@kajtech.example`, phone numbers, address).
+  - Template-4 keeps the product page's «زمان بروزرسانی قیمت» line from template-3, so the `priceNote` note under template-3 applies here too.
