@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 340" fill="none"><defs><filter id="pl1-sh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7.8"/></filter><linearGradient id="pl1-lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d4046"/><stop offset="1" stop-color="#1b1c20"/></linearGradient><linearGradient id="pl1-deck" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1c20"/><stop offset="1" stop-color="#3d4046"/></linearGradient><linearGradient id="pl1-scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0c0f"/><stop offset="1" stop-color="#1e2128"/></linearGradient><linearGradient id="pl1-gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.2"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="pl2-sh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7.8"/></filter><linearGradient id="pl2-lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f636b"/><stop offset="1" stop-color="#2b2d32"/></linearGradient><linearGradient id="pl2-deck" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2d32"/><stop offset="1" stop-color="#5f636b"/></linearGradient><linearGradient id="pl2-scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#121722"/><stop offset="1" stop-color="#2a3650"/></linearGradient><linearGradient id="pl2-gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.2"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g transform="translate(170 -40) scale(0.92) rotate(8 200 200)"><ellipse cx="210" cy="330" rx="160" ry="13" fill="#000" opacity="0.24" filter="url(#pl1-sh)"/>
+<path d="M98 62 L284 82 L270 246 L84 226 Z" fill="#0d0e10"/>
+<path d="M106 72 L276 90 L263 236 L92 218 Z" fill="url(#pl1-scr)"/>
+<path d="M120 120 C150 96 190 160 216 128 C236 104 256 150 266 140" stroke="#ff7a2f" stroke-width="8" fill="none" opacity=".75"/>
+<path d="M116 150 C150 128 196 196 226 160 C242 140 254 170 262 168" stroke="#2fd6a0" stroke-width="7" fill="none" opacity=".6"/>
+<path d="M106 72 L276 90 L263 236 L92 218 Z" fill="url(#pl1-gl)"/>
+<path d="M84 226 L270 246 L356 296 L162 278 Z" fill="url(#pl1-deck)"/>
+<path d="M162 278 L356 296 L354 306 L160 288 Z" fill="#1b1c20"/>
+<path d="M124 236 L262 251 L300 274 L160 260 Z" fill="#111214" opacity=".75"/>
+<path d="M206 270 L262 276 L280 290 L222 284 Z" fill="#000" opacity=".12"/>
+<path d="M84 226 L270 246 L356 296" stroke="#fff" stroke-opacity=".18" stroke-width="1.5" fill="none"/></g><g transform="translate(20 -10) scale(0.86) rotate(-10 200 200)"><ellipse cx="210" cy="330" rx="160" ry="13" fill="#000" opacity="0.24" filter="url(#pl2-sh)"/>
+<path d="M98 62 L284 82 L270 246 L84 226 Z" fill="#0d0e10"/>
+<path d="M106 72 L276 90 L263 236 L92 218 Z" fill="url(#pl2-scr)"/>
+<path d="M120 120 C150 96 190 160 216 128 C236 104 256 150 266 140" stroke="#ff7a2f" stroke-width="8" fill="none" opacity=".75"/>
+<path d="M116 150 C150 128 196 196 226 160 C242 140 254 170 262 168" stroke="#2fd6a0" stroke-width="7" fill="none" opacity=".6"/>
+<path d="M106 72 L276 90 L263 236 L92 218 Z" fill="url(#pl2-gl)"/>
+<path d="M84 226 L270 246 L356 296 L162 278 Z" fill="url(#pl2-deck)"/>
+<path d="M162 278 L356 296 L354 306 L160 288 Z" fill="#2b2d32"/>
+<path d="M124 236 L262 251 L300 274 L160 260 Z" fill="#111214" opacity=".75"/>
+<path d="M206 270 L262 276 L280 290 L222 284 Z" fill="#000" opacity=".12"/>
+<path d="M84 226 L270 246 L356 296" stroke="#fff" stroke-opacity=".18" stroke-width="1.5" fill="none"/></g></svg>

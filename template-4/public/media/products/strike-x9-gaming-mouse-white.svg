@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none"><defs><filter id="mw-sh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7.8"/></filter><linearGradient id="mw-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9ced6"/></linearGradient><linearGradient id="mw-rgb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f7bff"/><stop offset="0.5" stop-color="#a24dff"/><stop offset="1" stop-color="#ff4f9a"/></linearGradient><linearGradient id="mw-hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="mw-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter></defs><ellipse cx="202" cy="352" rx="96" ry="13" fill="#000" opacity="0.24" filter="url(#mw-sh)"/>
+<path d="M132 258 C142 318 178 348 202 348 C226 348 262 318 272 258" stroke="url(#mw-rgb)" stroke-width="18" stroke-linecap="round" filter="url(#mw-glow)" opacity=".8"/>
+<path d="M202 42 C248 42 272 70 280 112 L292 196 C300 252 288 312 248 340 C232 351 216 354 202 354 C188 354 172 351 156 340 C116 312 104 252 112 196 L124 112 C132 70 156 42 202 42 Z" fill="url(#mw-b)"/>
+<path d="M112 196 L124 146 L154 176 L150 262 L126 302 C110 270 106 232 112 196 Z" fill="#dfe3e8" opacity=".8"/>
+<path d="M292 196 L280 146 L250 176 L254 262 L278 302 C294 270 298 232 292 196 Z" fill="#dfe3e8" opacity=".8"/>
+<path d="M124 146 L154 176 M280 146 L250 176" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+<path d="M202 44 V172" stroke="#000" stroke-opacity=".75" stroke-width="3"/>
+<path d="M128 150 C152 170 178 178 202 178 C226 178 252 170 276 150" stroke="#000" stroke-opacity=".6" stroke-width="3"/>
+<path d="M152 58 L178 118 L180 172 M252 58 L226 118 L224 172" stroke="#000" stroke-opacity=".35" stroke-width="2"/>
+<rect x="192" y="80" width="20" height="52" rx="10" fill="#18191c" stroke="#55585f" stroke-width="2"/>
+<path d="M195 90 H209 M195 98 H209 M195 106 H209 M195 114 H209 M195 122 H209" stroke="#62666e" stroke-width="1.6"/>
+<rect x="196" y="142" width="12" height="7" rx="3" fill="#2c2e33"/>
+<rect x="196" y="153" width="12" height="7" rx="3" fill="#2c2e33"/>
+<rect x="165" y="128" width="4" height="14" rx="2" fill="#3dff8c"/>
+<path d="M148 250 C158 300 182 330 202 334 C222 330 246 300 256 250" stroke="url(#mw-rgb)" stroke-width="5" stroke-linecap="round"/>
+<circle cx="202" cy="262" r="13" stroke="url(#mw-rgb)" stroke-width="3"/>
+<path d="M196 262 h12 M202 256 v12" stroke="url(#mw-rgb)" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M158 68 C172 54 188 50 198 50" stroke="url(#mw-hi)" stroke-width="6" stroke-linecap="round"/>
+<path d="M122 192 C120 232 126 272 142 302" stroke="#fff" stroke-opacity=".12" stroke-width="5" stroke-linecap="round"/></svg>

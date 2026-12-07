@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none"><defs><filter id="ob-sh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6.6"/></filter><linearGradient id="ob-band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4b50"/><stop offset="0.55" stop-color="#16171a"/><stop offset="1" stop-color="#4a4b50"/></linearGradient><linearGradient id="ob-cup" x1="0.2" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#4a4b50"/><stop offset="1" stop-color="#16171a"/></linearGradient><radialGradient id="ob-pad" cx="0.45" cy="0.45" r="0.6"><stop offset="0" stop-color="#2a2b2f"/><stop offset="1" stop-color="#0b0b0d"/></radialGradient><linearGradient id="ob-hi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="ob-b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs><ellipse cx="205" cy="352" rx="120" ry="11" fill="#000" opacity="0.16" filter="url(#ob-sh)"/>
+<path d="M112 236 C90 120 150 52 222 56 C292 60 330 128 312 226" stroke="url(#ob-band)" stroke-width="30" stroke-linecap="round"/>
+<path d="M124 222 C108 132 156 74 222 76 C284 78 318 136 304 214" stroke="#0b0b0d" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/>
+<path d="M140 108 C168 74 200 64 228 66" stroke="#fff" stroke-opacity=".8" stroke-width="6" stroke-linecap="round"/>
+<g transform="translate(292 262) rotate(-8)">
+  <ellipse cx="0" cy="0" rx="54" ry="74" fill="#0b0b0d" opacity=".55" filter="url(#ob-b)"/>
+  <ellipse cx="-6" cy="0" rx="50" ry="70" fill="url(#ob-cup)"/>
+  <ellipse cx="4" cy="2" rx="34" ry="52" fill="#16171a" opacity=".5"/>
+  <ellipse cx="-18" cy="-28" rx="14" ry="22" fill="url(#ob-hi)" opacity=".7"/>
+</g>
+<g transform="translate(140 262) rotate(10)">
+  <ellipse cx="0" cy="0" rx="60" ry="80" fill="url(#ob-cup)"/>
+  <ellipse cx="10" cy="2" rx="46" ry="66" fill="url(#ob-pad)"/>
+  <ellipse cx="16" cy="4" rx="26" ry="42" fill="#0b0b0d" opacity=".85"/>
+  <path d="M-46 -40 C-40 -64 -20 -76 0 -78" stroke="#fff" stroke-opacity=".9" stroke-width="5" stroke-linecap="round"/>
+</g>
+<rect x="104" y="178" width="22" height="44" rx="9" fill="#16171a"/>
+<rect x="296" y="180" width="22" height="44" rx="9" fill="#16171a"/></svg>
