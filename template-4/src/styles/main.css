@@ -1,0 +1,267 @@
+@import "tailwindcss";
+@import "@templates/core/styles/core.css";
+
+/*
+ * template-4 "کاج‌تک" — green & orange computer, gaming and network store.
+ * Colours come from the active theme (src/theme/presets.ts): primary = the deep
+ * green of the nav bar, hero, basket buttons and footer; accent = the vivid orange
+ * of bars, badges and the cart; highlight = the warm sand of the beige panels.
+ * Every softer shade is derived here with color-mix, so changing one colour
+ * re-tints the whole template. Every radius is multiplied by the theme's `radius`.
+ */
+@theme inline {
+  --radius-hero: calc(1.875rem * var(--theme-radius-scale));    /* hero banner, big panels (30px) */
+  --radius-panel: calc(1.625rem * var(--theme-radius-scale));   /* promo banners, side card, footer card (26px) */
+  --radius-card: calc(1.5rem * var(--theme-radius-scale));      /* product / post / service cards (24px) */
+  --radius-tile: calc(1.25rem * var(--theme-radius-scale));     /* category tiles, image boxes (20px) */
+  --radius-control: calc(0.875rem * var(--theme-radius-scale)); /* square buttons, inputs (14px) */
+  --radius-chip: calc(0.625rem * var(--theme-radius-scale));    /* digit pills, small badges (10px) */
+
+  --color-heading: var(--t4-heading);
+  --color-primary-bright: var(--t4-primary-bright);
+  --color-primary-deep: var(--t4-primary-deep);
+  --color-primary-pale: var(--t4-primary-pale);
+  --color-primary-soft: var(--t4-primary-soft);
+  --color-forest: var(--t4-forest);
+  --color-accent-deep: var(--t4-accent-deep);
+  --color-accent-panel: var(--t4-accent-panel);
+  --color-accent-soft: var(--t4-accent-soft);
+  --color-accent-pale: var(--t4-accent-pale);
+  --color-peach: var(--t4-peach);
+  --color-sand: var(--t4-sand);
+  --color-sand-deep: var(--t4-sand-deep);
+  --color-sand-pale: var(--t4-sand-pale);
+  --color-shell: var(--t4-shell);
+  --color-sale: var(--t4-sale);
+  --color-espresso: var(--t4-espresso);
+  --color-mist: var(--t4-mist);
+  --color-mist-strong: var(--t4-mist-strong);
+  --color-smoke: var(--t4-smoke);
+  --color-line: var(--t4-line);
+  --color-line-strong: var(--t4-line-strong);
+  --color-success: var(--t4-success);
+  --color-success-pale: var(--t4-success-pale);
+
+  --shadow-card: 0 14px 34px -16px rgb(0 0 0 / 0.16);
+  --shadow-soft: 0 6px 22px -8px rgb(0 0 0 / 0.09);
+  --shadow-float: 0 24px 60px -24px rgb(0 0 0 / 0.26);
+  --shadow-header: 0 10px 30px -18px rgb(0 0 0 / 0.16);
+  /* green glow under the nav bar and the basket buttons */
+  --shadow-glow: 0 10px 22px -10px color-mix(in srgb, var(--theme-primary) 75%, transparent);
+  /* orange glow under the hero button and the cart */
+  --shadow-hot: 0 10px 22px -8px color-mix(in srgb, var(--theme-accent) 70%, transparent);
+}
+
+:root,
+[data-theme-scope] {
+  /* section titles: deep green on light themes, still readable on dark ones */
+  --t4-heading: color-mix(in srgb, var(--theme-primary) 75%, var(--theme-ink));
+  /* the slightly brighter green of the nav bar */
+  --t4-primary-bright: color-mix(in srgb, var(--theme-primary) 80%, #0c8a63);
+  --t4-primary-deep: color-mix(in srgb, var(--theme-primary) 78%, #000);
+  --t4-primary-pale: color-mix(in srgb, var(--theme-primary) 12%, var(--theme-surface));
+  /* grey-green pager dots */
+  --t4-primary-soft: color-mix(in srgb, var(--theme-primary) 22%, var(--theme-surface));
+  /* the muted green of the "stock" panel */
+  --t4-forest: color-mix(in srgb, var(--theme-primary) 70%, #7f9e94);
+  --t4-accent-deep: color-mix(in srgb, var(--theme-accent) 85%, #000);
+  /* the lighter orange of the discount panel and the network card */
+  --t4-accent-panel: color-mix(in srgb, var(--theme-accent) 80%, #ffd0bb);
+  /* salmon of the VoIP service card */
+  --t4-accent-soft: color-mix(in srgb, var(--theme-accent) 60%, #ffebe1);
+  /* pale pink of the logo badge, the "آموزشی" pill and the pager's idle dot */
+  --t4-accent-pale: color-mix(in srgb, var(--theme-accent) 11%, var(--theme-surface));
+  /* peach blobs behind the service-strip icons */
+  --t4-peach: color-mix(in srgb, var(--theme-accent) 25%, color-mix(in srgb, var(--theme-ink) 8%, var(--theme-surface)));
+  /* sand panels: newest products (highlight itself), gaming card (deep), category bar (pale) */
+  --t4-sand: var(--theme-highlight);
+  --t4-sand-deep: color-mix(in srgb, var(--theme-highlight) 70%, #e9c48c);
+  --t4-sand-pale: color-mix(in srgb, var(--theme-highlight) 18%, var(--theme-surface));
+  /* cream of the brand circles */
+  --t4-shell: color-mix(in srgb, var(--theme-highlight) 32%, var(--theme-surface));
+  /* red "فروش ویژه" timer of the deal cards */
+  --t4-sale: #cf3033;
+  --t4-espresso: color-mix(in srgb, var(--theme-ink) 92%, var(--theme-primary));
+  /* light grey-green bars: services strip, user button, tab bar, inputs */
+  --t4-mist: color-mix(in srgb, var(--theme-primary) calc(var(--theme-tint-amount) + 4%), color-mix(in srgb, var(--theme-ink) 5%, var(--theme-surface)));
+  --t4-mist-strong: color-mix(in srgb, var(--theme-ink) 8%, var(--theme-surface));
+  --t4-smoke: color-mix(in srgb, var(--theme-ink) 17%, var(--theme-surface));
+  --t4-line: color-mix(in srgb, var(--theme-ink) 9%, var(--theme-surface));
+  --t4-line-strong: color-mix(in srgb, var(--theme-ink) 17%, var(--theme-surface));
+  /* "I recommend it", in stock */
+  --t4-success: #2f9e44;
+  --t4-success-pale: color-mix(in srgb, #2f9e44 16%, var(--theme-surface));
+}
+
+/*
+ * Where relative colours are supported, the two sand shades follow the highlight's own
+ * lightness instead of mixing in a fixed beige: the gaming card stays a deeper sand on
+ * light themes but turns into a dark warm brown on dark ones (mixing #e9c48c into a dark
+ * highlight gave a muddy mid-tone the green title could not be read on), and the brand
+ * circles stay a light plate on every theme because the brand logos are dark wordmarks,
+ * and the deal timers' red keeps its contrast on dark canvases.
+ */
+@supports (color: lab(from red l a b)) {
+  :root,
+  [data-theme-scope] {
+    --t4-sand-deep: lab(from var(--theme-highlight) calc(l - 2.5) calc(a * 1.4) calc(b * 1.4));
+    --t4-shell: color-mix(in srgb, lab(from var(--theme-highlight) max(l, 90) a b) 32%, #fff);
+    /* the design's #cf3033 on light canvases, lifted toward coral as the canvas darkens */
+    --t4-sale: lab(from var(--theme-canvas) calc(46.5 + (99 - l) * 0.19) 63 41);
+  }
+}
+
+:root {
+  /* content is 1328px wide on a 1440 screen, then held at 83rem */
+  --page-max: 83rem;
+
+  --block-gap-sm: 1.75rem;
+  --block-gap-md: 3rem;
+  --block-gap-lg: 4rem;
+}
+
+@media (width >= 64rem) {
+  :root {
+    --page-gutter: max(2.5rem, calc((100vw - var(--page-max)) / 2));
+  }
+}
+
+@media (width >= 48rem) {
+  :root {
+    --block-gap-sm: 2.5rem;
+    --block-gap-md: 4rem;
+    --block-gap-lg: 5.5rem;
+  }
+}
+
+@media (width >= 80rem) {
+  :root {
+    --block-gap-sm: 3rem;
+    --block-gap-md: 4.5rem;
+    --block-gap-lg: 6.5rem;
+  }
+}
+
+body {
+  background: var(--theme-canvas);
+}
+
+.block-frame--surface-tint {
+  background-color: var(--color-mist);
+}
+
+/* Mixed-weight titles: "**پرفروش** ترین ها". Blocks set --emphasis to colour the bold words. */
+.rich-strong {
+  font-weight: 900;
+  color: var(--emphasis, inherit);
+}
+
+/* Inputs, selects and textareas of every form block. */
+@utility field-control {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  border-radius: calc(0.875rem * var(--theme-radius-scale));
+  border: 1.5px solid var(--t4-line-strong);
+  background: var(--theme-surface);
+  padding: 0.8rem 1.1rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--theme-ink);
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  transition: outline-color 0.15s ease, background-color 0.15s ease;
+
+  &::placeholder {
+    color: var(--theme-ink-muted);
+    opacity: 0.85;
+  }
+  &:focus {
+    outline-color: var(--theme-primary);
+    border-color: transparent;
+  }
+  &[aria-invalid="true"] {
+    outline-color: #e0243e;
+  }
+}
+
+/* Gentle float for hero products; off for reduced motion */
+@keyframes t4-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@utility animate-float {
+  animation: t4-float 6s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Article text from <ProseText> */
+.prose-article {
+  font-size: 0.9375rem;
+  line-height: 2.15;
+  color: color-mix(in srgb, var(--theme-ink) 80%, var(--theme-canvas));
+
+  & > * + * {
+    margin-top: 1.25rem;
+  }
+  & h2 {
+    margin-top: 2.5rem;
+    font-size: 1.3rem;
+    line-height: 1.7;
+    font-weight: 800;
+    color: var(--theme-ink);
+  }
+  & h3 {
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--theme-ink);
+  }
+  & ul {
+    display: grid;
+    gap: 0.6rem;
+  }
+  & li {
+    position: relative;
+    padding-inline-start: 1.5rem;
+  }
+  & li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0.15rem;
+    top: 0.8em;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--theme-primary);
+  }
+  & blockquote {
+    border-inline-start: 4px solid var(--theme-primary);
+    border-radius: 0.75rem;
+    background: var(--t4-mist);
+    padding: 1rem 1.25rem;
+    font-weight: 500;
+    color: var(--theme-ink);
+  }
+  & strong {
+    font-weight: 800;
+    color: var(--theme-ink);
+  }
+}
+
+@media (width >= 48rem) {
+  .prose-article {
+    font-size: 1rem;
+  }
+  .prose-article h2 {
+    font-size: 1.45rem;
+  }
+}
+
+/* Latin model names keep Latin digits (see <MixedText>) */
+.latin-digits {
+  font-feature-settings: normal;
+}
