@@ -89,6 +89,25 @@
         "vue-tsc": "^3.3.14",
       },
     },
+    "template-4": {
+      "name": "template-4",
+      "version": "0.0.0",
+      "dependencies": {
+        "@templates/core": "workspace:*",
+        "vue": "^3.5.46",
+        "vue-router": "^5.6.1",
+      },
+      "devDependencies": {
+        "@tailwindcss/vite": "^4.3.5",
+        "@types/node": "^26.6.6",
+        "@vitejs/plugin-vue": "^6.0.11",
+        "@vue/tsconfig": "^0.9.1",
+        "tailwindcss": "^4.3.5",
+        "typescript": "~6.0.3",
+        "vite": "^8.4.0",
+        "vue-tsc": "^3.3.14",
+      },
+    },
   },
   "packages": {
     "@babel/helper-string-parser": ["@babel/helper-string-parser@8.1.5", "", {}, "sha512-Bum324sUteUXxK0d5sAEyeuXxevfBamn+SmZL6PCD9dn7qq7kjItMBIPl4Eh2lrg/Geuzncz/VSb4gAh5EmDVA=="],
@@ -332,6 +351,8 @@
     "template-2": ["template-2@workspace:template-2"],
 
     "template-3": ["template-3@workspace:template-3"],
+
+    "template-4": ["template-4@workspace:template-4"],
 
     "tinyglobby": ["tinyglobby@0.2.17", "", { "dependencies": { "fdir": "^6.5.0", "picomatch": "^4.0.4" } }, "sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g=="],
 
