@@ -1,0 +1,99 @@
+@import "tailwindcss";
+@source "../../../packages/storefront/src";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ساتیا — fresh emerald marketplace. Semantic tokens: every page uses these names. */
+@theme {
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #22346e;
+  --color-primary-2: #c9a45c;
+  --color-primary-soft: #eceff8;
+  --color-sale: #22346e;
+  --color-hot: #c2410c;
+  --color-star: #c9a45c;
+  --color-ink: #10162a;
+  --color-page: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-sunken: #f1efe9;
+  --color-line: #e5e1d8;
+  --color-muted: #77746c;
+  --color-accent: #c9a45c;
+  --color-deep: #0e1733;
+  --color-tint-a: #efe9dc;
+  --color-tint-a2: #e2d6bd;
+  --color-tint-b: #e8ecf6;
+  --color-tint-b2: #cfd8ee;
+  --color-tint-ink: #22346e;
+}
+
+@layer base {
+  .dark {
+    color-scheme: dark;
+    --color-primary: #8aa2ff;
+    --color-primary-soft: #1b2546;
+    --color-ink: #ecebe6;
+    --color-page: #0b0f1c;
+    --color-surface: #121829;
+    --color-sunken: #182036;
+    --color-line: #263049;
+    --color-muted: #9a9890;
+  }
+  html { font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
+  body { background: var(--color-page); color: var(--color-ink); }
+  ::selection { background: var(--color-primary); color: #fff; }
+  input, select, textarea, button { font: inherit; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 768px) { .wrap { padding-inline: 1.5rem; } }
+  .card { background: var(--color-surface); border-radius: 1.25rem; border: 1px solid var(--color-line); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; height: 2.75rem; padding-inline: 1.15rem; border-radius: .9rem; font-weight: 700; font-size: .875rem; transition: all .2s; white-space: nowrap; }
+  .btn:disabled { opacity: .5; pointer-events: none; }
+  .btn-primary { background: var(--color-primary); color: #fff; }
+  .btn-primary:hover { filter: brightness(1.07); box-shadow: 0 10px 22px -12px var(--color-primary); }
+  .btn-soft { background: var(--color-primary-soft); color: var(--color-primary); }
+  .btn-soft:hover { filter: brightness(.97); }
+  .btn-ghost { background: var(--color-sunken); }
+  .btn-ghost:hover { background: var(--color-line); }
+  .btn-line { border: 1px solid var(--color-line); background: var(--color-surface); }
+  .btn-line:hover { border-color: var(--color-primary); color: var(--color-primary); }
+  .icon-btn { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: .9rem; transition: background .2s; }
+  .icon-btn:hover { background: var(--color-sunken); }
+  .input { width: 100%; height: 2.9rem; border-radius: .9rem; padding-inline: 1rem; font-size: .875rem; outline: none; background: var(--color-sunken); color: var(--color-ink); border: 1.5px solid transparent; transition: all .2s; }
+  textarea.input { height: auto; padding-block: .75rem; }
+  .input:focus { border-color: var(--color-primary); background: var(--color-surface); }
+  .label { display: block; font-size: .78rem; font-weight: 600; color: var(--color-muted); margin-bottom: .4rem; }
+  .chip { display: inline-flex; align-items: center; gap: .35rem; height: 2.1rem; padding-inline: .9rem; border-radius: 999px; font-size: .78rem; font-weight: 600; background: var(--color-surface); border: 1px solid var(--color-line); white-space: nowrap; transition: all .2s; }
+  .chip:hover { border-color: var(--color-primary); }
+  .chip-on { background: var(--color-primary-soft); border-color: var(--color-primary); color: var(--color-primary); }
+  .badge { display: inline-flex; align-items: center; gap: .2rem; padding: .12rem .5rem; border-radius: .5rem; font-size: .68rem; font-weight: 800; }
+  .ring-story { background: linear-gradient(135deg, #e9d29a, #c9a45c 45%, #8a6a2c); }
+  .sale-band { background: #0e1733; background-image: linear-gradient(rgb(201 164 92 / .09) 1px, transparent 1px), linear-gradient(90deg, rgb(201 164 92 / .09) 1px, transparent 1px); background-size: 40px 40px; }
+  .divide > * + * { border-top: 1px solid var(--color-line); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+.fade-enter-active, .fade-leave-active { transition: opacity .2s; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+.drop-enter-active, .drop-leave-active { transition: opacity .18s, transform .18s; }
+.drop-enter-from, .drop-leave-to { opacity: 0; transform: translateY(-6px); }
+.sheet-l-enter-active, .sheet-l-leave-active { transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+.sheet-l-enter-from, .sheet-l-leave-to { transform: translateX(-100%); }
+.sheet-r-enter-active, .sheet-r-leave-active { transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+.sheet-r-enter-from, .sheet-r-leave-to { transform: translateX(100%); }
+.pop-enter-active, .pop-leave-active { transition: opacity .2s, transform .2s; }
+.pop-enter-from, .pop-leave-to { opacity: 0; transform: scale(.96); }
+
+/* ساتیا — quiet premium: navy, gold hairlines, tighter radii */
+.card { border-radius: .9rem; }
+.btn { border-radius: .65rem; letter-spacing: .01em; }
+.btn-primary:hover { box-shadow: 0 0 0 3px rgb(201 164 92 / .35); filter: none; }
+.chip { border-radius: .55rem; }
+.input { border-radius: .65rem; }
+.gold-frame { position: relative; }
+.gold-frame::after { content: ""; position: absolute; inset: 10px -10px -10px 10px; border: 1px solid var(--color-accent); border-radius: inherit; pointer-events: none; z-index: -1; }
+.kicker { font-size: 10px; letter-spacing: .32em; text-transform: uppercase; color: var(--color-accent); font-weight: 700; }
+.hairline { background: linear-gradient(90deg, transparent, var(--color-accent), transparent); height: 1px; }

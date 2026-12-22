@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@source "../../../packages/storefront/src";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* پیکو — fresh emerald marketplace. Semantic tokens: every page uses these names. */
+@theme {
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #6d4aff;
+  --color-primary-2: #ff6fb5;
+  --color-primary-soft: #efeaff;
+  --color-sale: #6d4aff;
+  --color-hot: #ff3b5c;
+  --color-star: #ffb800;
+  --color-ink: #1b1530;
+  --color-page: #fffaf0;
+  --color-surface: #ffffff;
+  --color-sunken: #f6f1ff;
+  --color-line: #e6def7;
+  --color-muted: #6f6787;
+  --color-accent: #ffd23f;
+  --color-deep: #4325c9;
+  --color-tint-a: #ffe7f2;
+  --color-tint-a2: #ffc9e2;
+  --color-tint-b: #fff1b8;
+  --color-tint-b2: #ffe066;
+  --color-tint-ink: #4325c9;
+  --color-edge: #1b1530;
+  --color-shadow: #1b1530;
+}
+
+@layer base {
+  .dark {
+    color-scheme: dark;
+    --color-primary-soft: #2a2154;
+    --color-ink: #f3efff;
+    --color-page: #120e22;
+    --color-surface: #1c1633;
+    --color-sunken: #251d42;
+    --color-line: #342a5c;
+    --color-muted: #a59cc4;
+    --color-edge: #4b3e8c;
+    --color-shadow: #05030c;
+  }
+  html { font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
+  body { background: var(--color-page); color: var(--color-ink); }
+  ::selection { background: var(--color-primary); color: #fff; }
+  input, select, textarea, button { font: inherit; }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 768px) { .wrap { padding-inline: 1.5rem; } }
+  .card { background: var(--color-surface); border-radius: 1.25rem; border: 1px solid var(--color-line); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; height: 2.75rem; padding-inline: 1.15rem; border-radius: .9rem; font-weight: 700; font-size: .875rem; transition: all .2s; white-space: nowrap; }
+  .btn:disabled { opacity: .5; pointer-events: none; }
+  .btn-primary { background: var(--color-primary); color: #fff; }
+  .btn-primary:hover { filter: brightness(1.07); box-shadow: 0 10px 22px -12px var(--color-primary); }
+  .btn-soft { background: var(--color-primary-soft); color: var(--color-primary); }
+  .btn-soft:hover { filter: brightness(.97); }
+  .btn-ghost { background: var(--color-sunken); }
+  .btn-ghost:hover { background: var(--color-line); }
+  .btn-line { border: 1px solid var(--color-line); background: var(--color-surface); }
+  .btn-line:hover { border-color: var(--color-primary); color: var(--color-primary); }
+  .icon-btn { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: .9rem; transition: background .2s; }
+  .icon-btn:hover { background: var(--color-sunken); }
+  .input { width: 100%; height: 2.9rem; border-radius: .9rem; padding-inline: 1rem; font-size: .875rem; outline: none; background: var(--color-sunken); color: var(--color-ink); border: 1.5px solid transparent; transition: all .2s; }
+  textarea.input { height: auto; padding-block: .75rem; }
+  .input:focus { border-color: var(--color-primary); background: var(--color-surface); }
+  .label { display: block; font-size: .78rem; font-weight: 600; color: var(--color-muted); margin-bottom: .4rem; }
+  .chip { display: inline-flex; align-items: center; gap: .35rem; height: 2.1rem; padding-inline: .9rem; border-radius: 999px; font-size: .78rem; font-weight: 600; background: var(--color-surface); border: 1px solid var(--color-line); white-space: nowrap; transition: all .2s; }
+  .chip:hover { border-color: var(--color-primary); }
+  .chip-on { background: var(--color-primary-soft); border-color: var(--color-primary); color: var(--color-primary); }
+  .badge { display: inline-flex; align-items: center; gap: .2rem; padding: .12rem .5rem; border-radius: .5rem; font-size: .68rem; font-weight: 800; }
+  .ring-story { background: conic-gradient(from 200deg, var(--color-primary), var(--color-primary-2), var(--color-accent), var(--color-primary)); }
+  .sale-band { background: var(--color-primary); background-image: radial-gradient(rgb(255 255 255 / .14) 1.5px, transparent 1.5px); background-size: 18px 18px; border: 2px solid var(--color-edge); box-shadow: 5px 5px 0 var(--color-shadow); }
+  .divide > * + * { border-top: 1px solid var(--color-line); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+.fade-enter-active, .fade-leave-active { transition: opacity .2s; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+.drop-enter-active, .drop-leave-active { transition: opacity .18s, transform .18s; }
+.drop-enter-from, .drop-leave-to { opacity: 0; transform: translateY(-6px); }
+.sheet-l-enter-active, .sheet-l-leave-active { transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+.sheet-l-enter-from, .sheet-l-leave-to { transform: translateX(-100%); }
+.sheet-r-enter-active, .sheet-r-leave-active { transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+.sheet-r-enter-from, .sheet-r-leave-to { transform: translateX(100%); }
+.pop-enter-active, .pop-leave-active { transition: opacity .2s, transform .2s; }
+.pop-enter-from, .pop-leave-to { opacity: 0; transform: scale(.96); }
+
+/* پیکو — playful neo-pop: chunky outlines, hard offset shadows, stickers */
+.card { border: 2px solid var(--color-edge); border-radius: 1.1rem; box-shadow: 4px 4px 0 var(--color-shadow); }
+.btn { border-radius: .85rem; border: 2px solid var(--color-edge); }
+.btn-primary { box-shadow: 3px 3px 0 var(--color-shadow); }
+.btn-primary:hover { box-shadow: 1px 1px 0 var(--color-shadow); transform: translate(2px, 2px); filter: none; }
+.btn-ghost, .btn-soft { border-color: transparent; }
+.chip { border-width: 2px; }
+.chip-on { border-color: var(--color-edge); box-shadow: 2px 2px 0 var(--color-shadow); }
+.input { border: 2px solid var(--color-line); }
+.pop-shadow { box-shadow: 4px 4px 0 var(--color-shadow); border: 2px solid var(--color-edge); }
+.sticker { border: 2px solid var(--color-edge); box-shadow: 2px 2px 0 var(--color-shadow); }
+.squiggle { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M0 4c3 0 3-3 6-3s3 3 6 3 3-3 6-3 3 3 6 3' fill='none' stroke='%23ffd23f' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: repeat-x; background-position: bottom; padding-bottom: 6px; }

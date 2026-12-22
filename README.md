@@ -5,11 +5,14 @@ Each premade template is its own Vite + Vue 3 + **Tailwind CSS v4** app. All tem
 ```
 templates/
 ├─ packages/core/     @templates/core: block engine, theming, builder bridge, fonts, helpers
+├─ packages/storefront/  @templates/storefront: shared catalog, cart, account and checkout for templates 6–14
 ├─ _starter/          the blank template that `bun run new` copies
 ├─ template-1/        آی شاپ (eyewear store)
 ├─ template-2/        موبایل‌مارکت (phone & electronics store)
 ├─ template-3/        همه‌کالا (red multi-category store)
 ├─ template-4/        کاج‌تک (green & orange computer, gaming and network store)
+├─ template-5/        داروخانه نارون (mint online pharmacy)
+├─ template-6…14/     nine page-based storefronts (see “Templates 6–14”)
 └─ scripts/           new-template.ts, run.ts
 ```
 
@@ -292,3 +295,31 @@ When the template runs inside the builder's iframe, it talks over `postMessage` 
   - The brand circles are plain text wordmarks, not the brands' official logos.
   - Product names, prices, stock counts and reviews are demo data. So are the contact details (`info@kajtech.example`, phone numbers, address).
   - Template-4 keeps the product page's «زمان بروزرسانی قیمت» line from template-3, so the `priceNote` note under template-3 applies here too.
+
+## Templates 6–14 (page-based storefronts)
+
+Nine RTL digital-goods stores by one design family. They run and build like every other template (`bun run dev 6`), but are made of **pages and components instead of builder blocks**: there is no `site.ts`, so the builder cannot edit them yet.
+
+| Run | Brand | Look |
+| --- | --- | --- |
+| `bun run dev 6` | تکانو (Tekano) | Clean marketplace: white cards, coral-red accent |
+| `bun run dev 7` | زیگ (Zig) | Editorial and bold: warm off-white, lime, big type, ⌘K search |
+| `bun run dev 8` | پرتو (Porto) | Soft glass, pastel gradients, floating pill header |
+| `bun run dev 9` | ولت (Volt) | Dark-first tech, electric blue, spec-heavy |
+| `bun run dev 10` | مینو (Mino) | Minimal Swiss: sharp corners, hairlines, orange accent |
+| `bun run dev 11` | نوبار (Nobar) | Fresh emerald marketplace with a mega menu |
+| `bun run dev 12` | آرکا (Arka) | Warm coral, arches, ticket cut-outs |
+| `bun run dev 13` | پیکو (Piko) | Playful neo-pop: thick outlines, hard shadows, stickers |
+| `bun run dev 14` | ساتیا (Satia) | Quiet premium: navy and gold hairlines |
+
+**Pages in each:** home, shop (filters, sort and search in the URL), categories, product, compare, cart, checkout and success, sign-in with a one-time code (demo: any 5 digits), account (orders, order, addresses, wishlist, profile), blog and post, about, contact, FAQ, 404. All have dark mode and a mobile nav.
+
+```
+template-6/src/
+├─ main.ts        store key, layouts, page transition
+├─ routes.ts      every page and its address
+├─ pages/  layouts/  components/  composables/
+└─ styles/main.css   colours and component classes
+```
+
+The shared logic is in `packages/storefront`: a change there reaches all nine. To connect a real backend, replace `src/data/catalog.ts` and the composables; the pages stay as they are. Cart, wishlist, compare list and account are kept in `localStorage` under each store's own key. Product photos load from Unsplash and the Vazirmatn font from Google Fonts.

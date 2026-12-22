@@ -20,7 +20,7 @@ let dirs: string[]
 if (target) {
   dirs = [dirFor(target)]
 } else if (script === 'build' || script === 'typecheck') {
-  dirs = ['_starter', ...readdirSync(root).filter((d) => /^template-\d+$/.test(d)).sort()]
+  dirs = ['_starter', ...readdirSync(root).filter((d) => /^template-\d+$/.test(d)).sort((a, b) => Number(a.slice(9)) - Number(b.slice(9)))]
 } else {
   console.error(`which template? e.g. bun run ${script} 1`)
   process.exit(1)

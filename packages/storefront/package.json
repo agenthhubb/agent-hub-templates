@@ -1,0 +1,17 @@
+{
+  "name": "@templates/storefront",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared logic for the page-based storefront templates (6–14): demo catalog, cart, wishlist, compare, account, checkout and app setup.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "lucide-vue-next": "^1.0.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0",
+    "vue-router": ">=4.4.0"
+  }
+}
