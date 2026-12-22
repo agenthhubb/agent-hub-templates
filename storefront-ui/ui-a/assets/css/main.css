@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@source "../../../shared";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-50: #fff1f2;
+  --color-brand-100: #ffe1e4;
+  --color-brand-200: #ffc8ce;
+  --color-brand-300: #ff9ea8;
+  --color-brand-400: #fb6a7a;
+  --color-brand-500: #ef3b52;
+  --color-brand-600: #dc2141;
+  --color-brand-700: #b91535;
+  --color-ink: #17181c;
+  --color-page: #f6f6f8;
+  --color-card: #ffffff;
+  --color-line: #ececf0;
+  --color-muted: #7c7f8a;
+  --radius-4xl: 2rem;
+}
+
+@layer base {
+  :root { color-scheme: light; }
+  .dark {
+    color-scheme: dark;
+    --color-ink: #f2f2f5;
+    --color-page: #0f1013;
+    --color-card: #17191e;
+    --color-line: #262931;
+    --color-muted: #9195a1;
+  }
+  html { font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
+  body { background: var(--color-page); color: var(--color-ink); font-feature-settings: "ss01"; }
+  ::selection { background: var(--color-brand-200); color: #000; }
+  input, select, textarea, button { font: inherit; }
+}
+
+@layer components {
+  .container-x { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 768px) { .container-x { padding-inline: 1.5rem; } }
+  .card { background: var(--color-card); border: 1px solid var(--color-line); border-radius: 1.5rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 1rem; font-weight: 600; font-size: .875rem; padding: .7rem 1.25rem; transition: all .2s; white-space: nowrap; }
+  .btn:disabled { opacity: .5; pointer-events: none; }
+  .btn-primary { background: var(--color-brand-500); color: #fff; box-shadow: 0 8px 20px -8px color-mix(in oklab, var(--color-brand-500) 70%, transparent); }
+  .btn-primary:hover { background: var(--color-brand-600); }
+  .btn-soft { background: color-mix(in oklab, var(--color-brand-500) 10%, transparent); color: var(--color-brand-600); }
+  .btn-soft:hover { background: color-mix(in oklab, var(--color-brand-500) 16%, transparent); }
+  .btn-ghost { background: color-mix(in oklab, var(--color-ink) 5%, transparent); color: var(--color-ink); }
+  .btn-ghost:hover { background: color-mix(in oklab, var(--color-ink) 9%, transparent); }
+  .btn-icon { width: 2.75rem; height: 2.75rem; padding: 0; border-radius: .9rem; }
+  .input { width: 100%; background: color-mix(in oklab, var(--color-ink) 4%, transparent); border: 1px solid transparent; border-radius: 1rem; padding: .75rem 1rem; font-size: .875rem; outline: none; transition: all .2s; color: var(--color-ink); }
+  .input:focus { border-color: var(--color-brand-400); background: var(--color-card); box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-brand-500) 12%, transparent); }
+  .label { display: block; font-size: .8rem; font-weight: 600; margin-bottom: .4rem; color: var(--color-muted); }
+  .chip { display: inline-flex; align-items: center; gap: .35rem; border-radius: 999px; padding: .4rem .9rem; font-size: .8rem; font-weight: 500; border: 1px solid var(--color-line); background: var(--color-card); transition: all .2s; }
+  .chip:hover { border-color: var(--color-brand-300); }
+  .chip-active { border-color: var(--color-brand-500); background: var(--color-brand-50); color: var(--color-brand-600); }
+  .dark .chip-active { background: color-mix(in oklab, var(--color-brand-500) 15%, transparent); color: var(--color-brand-300); }
+  .badge { display: inline-flex; align-items: center; gap: .25rem; border-radius: 999px; padding: .15rem .55rem; font-size: .7rem; font-weight: 700; }
+  .divide-line > * + * { border-top: 1px solid var(--color-line); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+.page-enter-active, .page-leave-active { transition: opacity .18s, transform .18s; }
+.page-enter-from { opacity: 0; transform: translateY(6px); }
+.page-leave-to { opacity: 0; }
+.fade-enter-active, .fade-leave-active { transition: opacity .2s; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+.slide-enter-active, .slide-leave-active { transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+.slide-enter-from, .slide-leave-to { transform: translateX(-100%); }

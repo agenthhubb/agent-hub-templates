@@ -1,0 +1,46 @@
+{
+  "name": "storefront-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:a": "nuxt dev ui-a --port 3101",
+    "dev:b": "nuxt dev ui-b --port 3102",
+    "build:a": "nuxt build ui-a",
+    "build:b": "nuxt build ui-b",
+    "generate:a": "nuxt generate ui-a",
+    "generate:b": "nuxt generate ui-b",
+    "dev:c": "nuxt dev ui-c --port 3103",
+    "build:c": "nuxt build ui-c",
+    "generate:c": "nuxt generate ui-c",
+    "dev:d": "nuxt dev ui-d --port 3104",
+    "build:d": "nuxt build ui-d",
+    "generate:d": "nuxt generate ui-d",
+    "dev:e": "nuxt dev ui-e --port 3105",
+    "build:e": "nuxt build ui-e",
+    "generate:e": "nuxt generate ui-e",
+    "dev:f": "nuxt dev ui-f --port 3106",
+    "build:f": "nuxt build ui-f",
+    "generate:f": "nuxt generate ui-f",
+    "dev:g": "nuxt dev ui-g --port 3107",
+    "build:g": "nuxt build ui-g",
+    "generate:g": "nuxt generate ui-g",
+    "dev:h": "nuxt dev ui-h --port 3108",
+    "build:h": "nuxt build ui-h",
+    "generate:h": "nuxt generate ui-h",
+    "dev:i": "nuxt dev ui-i --port 3109",
+    "build:i": "nuxt build ui-i",
+    "generate:i": "nuxt generate ui-i"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "lucide-vue-next": "^1.0.0",
+    "nuxt": "^3.21.11",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.4.1"
+  }
+}
