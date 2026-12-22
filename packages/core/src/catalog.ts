@@ -8,9 +8,12 @@ export function queryProducts(data: CatalogData, query: CollectionQuery, current
     case 'tag':
       list = data.products.filter((p) => p.tags?.includes(query.value ?? ''))
       break
-    case 'category':
-      list = data.products.filter((p) => p.categoryId === query.value)
+    case 'category': {
+      // a parent category also lists the products of its subcategories
+      const ids = new Set([query.value, ...data.categories.filter((c) => c.parentId === query.value).map((c) => c.id)])
+      list = data.products.filter((p) => ids.has(p.categoryId))
       break
+    }
     case 'ids': {
       const ids = (query.value ?? '').split(',').map((s) => s.trim())
       list = ids.map((id) => data.products.find((p) => p.id === id)).filter((p): p is Product => !!p)
