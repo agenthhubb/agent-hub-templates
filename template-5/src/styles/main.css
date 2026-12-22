@@ -1,0 +1,265 @@
+@import "tailwindcss";
+@import "@templates/core/styles/core.css";
+
+/*
+ * template-5 "داروخانه نارون" — a mint and green online pharmacy.
+ * Colours come from the active theme (src/theme/presets.ts): primary = the pharmacy
+ * green of buttons, links and stars; accent = the charcoal of the button tails and the
+ * «خرید» pills; highlight = the mint of the hero, chips, discount badges and tab bars.
+ * Every other shade is derived here with color-mix, so changing one colour re-tints the
+ * whole template. Every radius is multiplied by the theme's `radius`.
+ */
+@theme inline {
+  --radius-hero: calc(2.25rem * var(--theme-radius-scale));    /* hero slider and side card (36px) */
+  --radius-panel: calc(2rem * var(--theme-radius-scale));      /* grey section panels, footer (32px) */
+  --radius-banner: calc(1.75rem * var(--theme-radius-scale));  /* promo banners (28px) */
+  --radius-card: calc(1.375rem * var(--theme-radius-scale));   /* product, post and info cards (22px) */
+  --radius-tile: calc(1.125rem * var(--theme-radius-scale));   /* image boxes, trust seals (18px) */
+  --radius-control: calc(0.875rem * var(--theme-radius-scale)); /* inputs, small buttons (14px) */
+  --radius-chip: calc(0.625rem * var(--theme-radius-scale));   /* small badges (10px) */
+
+  --color-heading: var(--t5-heading);
+  --color-primary-deep: var(--t5-primary-deep);
+  --color-primary-pale: var(--t5-primary-pale);
+  --color-badge: var(--t5-badge);
+  --color-mint: var(--theme-highlight);
+  --color-mint-deep: var(--t5-mint-deep);
+  --color-mint-line: var(--t5-mint-line);
+  --color-accent-deep: var(--t5-accent-deep);
+  --color-accent-pale: var(--t5-accent-pale);
+  --color-mist: var(--t5-mist);
+  --color-mist-strong: var(--t5-mist-strong);
+  --color-smoke: var(--t5-smoke);
+  --color-line: var(--t5-line);
+  --color-line-strong: var(--t5-line-strong);
+  --color-feature: var(--t5-feature);
+  --color-success: var(--t5-success);
+  --color-success-pale: var(--t5-success-pale);
+  --color-danger: #d93a3a;
+
+  --shadow-card: 0 16px 36px -20px rgb(0 0 0 / 0.16);
+  --shadow-soft: 0 6px 20px -10px rgb(0 0 0 / 0.12);
+  --shadow-float: 0 24px 60px -24px rgb(0 0 0 / 0.24);
+  --shadow-glow: 0 10px 22px -12px color-mix(in srgb, var(--theme-primary) 70%, transparent);
+}
+
+:root,
+[data-theme-scope] {
+  /* titles and prices: the ink, a touch of green */
+  --t5-heading: color-mix(in srgb, var(--theme-ink) 92%, var(--theme-primary));
+  --t5-primary-deep: color-mix(in srgb, var(--theme-primary) 82%, #000);
+  --t5-primary-pale: color-mix(in srgb, var(--theme-primary) 10%, var(--theme-surface));
+  /* green text of the mint discount badges */
+  --t5-badge: color-mix(in srgb, var(--theme-primary) 78%, var(--theme-ink));
+  /* the darker mint circle of the hero and the active thumbnail ring */
+  --t5-mint-deep: color-mix(in srgb, var(--theme-highlight) 84%, color-mix(in srgb, var(--theme-primary) 30%, var(--theme-ink)));
+  /* thin mint rings: category circles, thumbnails, avatars */
+  --t5-mint-line: color-mix(in srgb, var(--theme-highlight) 70%, var(--theme-surface));
+  --t5-accent-deep: color-mix(in srgb, var(--theme-accent) 80%, #000);
+  --t5-accent-pale: color-mix(in srgb, var(--theme-ink) 6%, var(--theme-surface));
+  /* the light grey of the section panels, the search bar and the side card */
+  --t5-mist: color-mix(in srgb, var(--theme-ink) 3.5%, var(--theme-surface));
+  --t5-mist-strong: color-mix(in srgb, var(--theme-ink) 6.5%, var(--theme-surface));
+  --t5-smoke: color-mix(in srgb, var(--theme-ink) 20%, var(--theme-surface));
+  --t5-line: color-mix(in srgb, var(--theme-ink) 8%, var(--theme-surface));
+  --t5-line-strong: color-mix(in srgb, var(--theme-ink) 15%, var(--theme-surface));
+  /* the cyan-mint fill inside the feature icons */
+  --t5-feature: color-mix(in srgb, var(--theme-highlight) 55%, #9fe3dc);
+  --t5-success: color-mix(in srgb, var(--theme-primary) 85%, var(--theme-ink));
+  --t5-success-pale: color-mix(in srgb, var(--theme-primary) 14%, var(--theme-surface));
+}
+
+:root {
+  /* content is 1312px wide on a 1440 screen, then held at 82rem */
+  --page-max: 82rem;
+
+  --block-gap-sm: 1.75rem;
+  --block-gap-md: 3rem;
+  --block-gap-lg: 4rem;
+}
+
+@media (width >= 64rem) {
+  :root {
+    --page-gutter: max(2.5rem, calc((100vw - var(--page-max)) / 2));
+  }
+}
+
+@media (width >= 48rem) {
+  :root {
+    --block-gap-sm: 2.25rem;
+    --block-gap-md: 3.5rem;
+    --block-gap-lg: 4.5rem;
+  }
+}
+
+@media (width >= 80rem) {
+  :root {
+    --block-gap-sm: 2.5rem;
+    --block-gap-md: 4rem;
+    --block-gap-lg: 5rem;
+  }
+}
+
+body {
+  background: var(--theme-canvas);
+}
+
+.block-frame--surface-tint {
+  background-color: var(--t5-mist);
+}
+
+/* Mixed-weight titles: "**پرفروش** ترین ها". Blocks set --emphasis to colour the bold words. */
+.rich-strong {
+  font-weight: 900;
+  color: var(--emphasis, inherit);
+}
+
+/* Inputs, selects and textareas of every form block. */
+@utility field-control {
+  display: block;
+  width: 100%;
+  min-height: 3.25rem;
+  border-radius: calc(0.875rem * var(--theme-radius-scale));
+  border: 1.5px solid var(--t5-line-strong);
+  background: var(--theme-surface);
+  padding: 0.8rem 1.1rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--theme-ink);
+  outline: 2px solid transparent;
+  outline-offset: 0;
+  transition: outline-color 0.15s ease, background-color 0.15s ease;
+
+  &::placeholder {
+    color: var(--theme-ink-muted);
+    opacity: 0.85;
+  }
+  &:focus {
+    outline-color: var(--theme-primary);
+    border-color: transparent;
+  }
+  &[aria-invalid="true"] {
+    outline-color: #d93a3a;
+  }
+}
+
+/* Gentle float for hero products; off for reduced motion */
+@keyframes t5-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@utility animate-float {
+  animation: t5-float 6s ease-in-out infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* Article text from <ProseText> */
+.prose-article {
+  font-size: 0.9375rem;
+  line-height: 2.15;
+  color: color-mix(in srgb, var(--theme-ink) 80%, var(--theme-canvas));
+
+  & > * + * {
+    margin-top: 1.25rem;
+  }
+  & h2 {
+    margin-top: 2.5rem;
+    font-size: 1.3rem;
+    line-height: 1.7;
+    font-weight: 800;
+    color: var(--theme-ink);
+  }
+  & h3 {
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--theme-ink);
+  }
+  & ul {
+    display: grid;
+    gap: 0.6rem;
+  }
+  & li {
+    position: relative;
+    padding-inline-start: 1.5rem;
+  }
+  & li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0.15rem;
+    top: 0.8em;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: var(--theme-primary);
+  }
+  & blockquote {
+    border-inline-start: 4px solid var(--theme-primary);
+    border-radius: 0.75rem;
+    background: var(--t5-mist);
+    padding: 1rem 1.25rem;
+    font-weight: 500;
+    color: var(--theme-ink);
+  }
+  & strong {
+    font-weight: 800;
+    color: var(--theme-ink);
+  }
+}
+
+@media (width >= 48rem) {
+  .prose-article {
+    font-size: 1rem;
+  }
+  .prose-article h2 {
+    font-size: 1.45rem;
+  }
+}
+
+/* Latin model names keep Latin digits (see <MixedText>) */
+.latin-digits {
+  font-feature-settings: normal;
+}
+
+/*
+ * «مشاهده همه» / «مشاهده محصول»: a green pill laid over a charcoal one that sticks out
+ * at the end with a small arrow. Used by <TailButton>.
+ */
+.tail-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  isolation: isolate;
+  border-radius: 999px;
+  background: var(--theme-accent);
+  color: var(--theme-on-accent);
+  padding-inline-end: 1.75rem;
+  transition: background-color 0.2s ease;
+}
+.tail-button__face {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--theme-primary);
+  color: var(--theme-on-primary);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s ease;
+}
+.tail-button:hover .tail-button__face {
+  background: var(--t5-primary-deep);
+}
+.tail-button__arrow {
+  position: absolute;
+  inset-inline-end: 0.7rem;
+  top: 50%;
+  translate: 0 -50%;
+  transition: translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tail-button:hover .tail-button__arrow {
+  translate: -2px -50%;
+}

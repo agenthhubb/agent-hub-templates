@@ -222,6 +222,27 @@ export interface Product {
   stock?: number
   /** ISO date a limited-time offer on this product ends (card timers) */
   offerEndsAt?: string
+  /** short selling points listed in the buy box */
+  highlights?: string[]
+  /** ISO date the stock on sale expires (medicines, cosmetics, food) */
+  expiresAt?: string
+  /** product-page tabs, rendered by <ProseText>: how to use, warnings, storage */
+  usage?: string
+  warnings?: string
+  storage?: string
+  /** the store's own review of the product (ProseText) */
+  expertReview?: string
+  /** customer questions and the store's answers */
+  questions?: ProductQuestion[]
+}
+export interface ProductQuestion {
+  id: string
+  author: string
+  question: string
+  /** empty while the store has not answered yet */
+  answer?: string
+  /** ISO date */
+  date?: string
 }
 
 export interface ProductSpec {
