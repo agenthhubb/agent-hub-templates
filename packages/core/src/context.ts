@@ -51,18 +51,21 @@ export function useCurrentPost() {
 
 /**
  * Lets a block name the document after its content (product, article…).
- * Pass a getter; `null` keeps the page title. Restored when the block unmounts.
+ * Pass a getter; `null` keeps the page title. Restored when the block unmounts,
+ * unless the router has already named the next page.
  */
 export function useDocumentTitle(title: () => string | null | undefined) {
   const { site } = useSite()
   let previous: string | null = null
+  let own = ''
   watchEffect(() => {
     const value = title()
     if (!value) return
     previous ??= document.title
-    document.title = `${value} | ${site.meta.name}`
+    own = `${value} | ${site.meta.name}`
+    document.title = own
   })
   onBeforeUnmount(() => {
-    if (previous) document.title = previous
+    if (previous && document.title === own) document.title = previous
   })
 }
