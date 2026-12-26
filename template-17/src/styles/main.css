@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "@templates/core/styles/core.css";
+
+/* Template-only tokens. Colours come from the theme; radii scale with the theme's `radius`. */
+@theme inline {
+  --radius-btn: calc(0.875rem * var(--theme-radius-scale));  /* buttons, inputs (14px) */
+  --radius-box: calc(1rem * var(--theme-radius-scale));      /* filter bar, big buttons (16px) */
+  --radius-card: calc(1.125rem * var(--theme-radius-scale)); /* cards, player, questions (18px) */
+
+  --color-line: var(--t17-line);
+  --color-band: var(--theme-highlight);
+  --color-danger: var(--t17-danger);
+
+  --shadow-float: 0 24px 60px -24px rgb(0 0 0 / var(--t17-shade));
+}
+
+:root,
+[data-theme-scope] {
+  --t17-line: color-mix(in srgb, var(--theme-ink) 11%, transparent);
+}
+:root { --header-h: 4.6875rem; --t17-danger: #ff9b8a; --t17-shade: 0.55; color-scheme: dark; --block-gap-md: 7rem; --block-gap-lg: 9rem; }
+:root[data-theme$="-light"] { --t17-danger: #b3261e; --t17-shade: 0.25; color-scheme: light; }
+@media (width >= 48rem) {
+  :root { --block-gap-lg: 10rem; }
+}
+
+/* 1180px of content, 20px from the edge on phones */
+@utility wrap {
+  width: min(73.75rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+@utility field-control {
+  display: block;
+  width: 100%;
+  height: 3.25rem;
+  border: 1px solid var(--t17-line);
+  border-radius: var(--radius-btn);
+  background: var(--theme-canvas);
+  padding-inline: 1rem;
+  color: var(--theme-ink);
+  outline: none;
+  transition: border-color 0.2s;
+  &::placeholder { color: color-mix(in srgb, var(--theme-ink-muted) 75%, transparent); }
+  &:focus { border-color: var(--theme-accent); }
+  &[aria-invalid="true"] { border-color: var(--t17-danger); }
+}
+
+@layer base {
+  html { scroll-padding-top: calc(var(--header-h) + 1.5rem); }
+  body { line-height: 1.9; transition: background-color 0.3s, color 0.3s; }
+  :focus-visible { outline-color: var(--theme-accent); }
+  button:not(:disabled) { cursor: pointer; }
+  ::selection { background: var(--theme-primary); color: var(--theme-on-primary); }
+}
+
+/* unlayered, so these win over the utility above */
+select.field-control {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  background: var(--theme-canvas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23889078' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat left 0.875rem center / 1.125rem;
+}
+
+/* The frame of the header must be the sticky element, or it scrolls away with its own wrapper. */
+.block-frame:has(> .t17-header) { position: sticky; top: 0; z-index: 60; }
+/* Short pages still end with the footer at the bottom of the window. */
+.site-root { display: flex; min-height: 100svh; flex-direction: column; }
+.block-frame:has(> .t17-footer) { margin-top: auto; }
+/* The full-screen demo preview brings its own bar. */
+:root[data-bare] .site-root > .block-frame { display: none; }
+
+/* `**word**` in titles */
+.rich-strong { font-weight: inherit; color: var(--theme-accent); }
+
+/* Scroll reveal (directives/reveal.ts) */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* Panels that open and close by height */
+.fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s ease; }
+.fold[data-open="true"] { grid-template-rows: 1fr; }
+.fold > * { overflow: hidden; }
+
+.prose-fa { line-height: 2.1; color: var(--theme-ink-muted); }
+.prose-fa > * + * { margin-top: 1rem; }
+.prose-fa h2 { margin-top: 2.25rem; font-size: 1.375rem; font-weight: 800; color: var(--theme-ink); }
+.prose-fa ul { display: grid; gap: 0.5rem; }
+.prose-fa li { position: relative; padding-inline-start: 1.25rem; }
+.prose-fa li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.85em; width: 0.5rem; height: 0.5rem; background: var(--theme-accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}

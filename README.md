@@ -15,6 +15,7 @@ templates/
 ├─ template-6…14/     nine page-based storefronts (see “Templates 6–14”)
 ├─ template-15/       نوگپ (online chat / SaaS landing site with a 3D robot)
 ├─ template-16/       گذر (immigration consultancy: country guides, assessment, booking)
+├─ template-17/       تاروپود (product page for a site theme, with 16 live mini sites)
 └─ scripts/           new-template.ts, run.ts
 ```
 
@@ -383,3 +384,29 @@ Countries, cases, offers and articles are data, not block settings: edit them in
 **Themes:** `gold` (the design), `lagoon`, `brick`, `night` (dark).
 
 **Placeholders to replace:** the brand, logo, texts, cases, reviews, licences, offices, prices and contact details are invented. The country figures (tuition, living costs, salaries, processing times) are rough samples, not advice; replace them before the site goes live, because the guides and the assessment both use them. Photos load from Unsplash. Nothing was copied from go2tr.com's files. The booking, contact and sign-in forms check their input but send nothing.
+
+## template-17 (تاروپود)
+
+A dark, amber product page for a website theme, laid out after the sales page of the نادر WordPress theme (rtlr.ir/248410). Run it with `bun run dev 17`. It is block-based like templates 1–5, 15 and 16, so the builder can edit its pages. It has no shop.
+
+**Pages:** home, full-size preview of each ready-made site (`/demos/:slug`), buy (`/buy`), terms, 404 and `/blocks`.
+
+**What is special in this design:**
+- **Threads (`components/art/WaveField.vue`):** the lines behind the hero are drawn on a canvas and part around the pointer. Without a pointer the gap wanders by itself.
+- **Backdrop (`LoomBackdrop.vue`):** four vertical threads with sliding squares, and small weaving tools that tip in 3D as the page scrolls. It belongs to the header block and can be switched off there. The middle of it fades below the hero, so nothing sits behind the text.
+- **Mini sites (`components/demo`):** the sixteen sites are drawn by code from `content/demos.ts`, not screenshots. The same component fills the gallery cards, the preview page and the buy page. It uses container queries, so it adapts to the width of its own box.
+- **Gallery (`demo-gallery`):** a card scrolls through its site under the pointer, or in the middle of the screen on phones. A card can also take a tall screenshot (`image`) and its own link (`href`).
+- **Preview (`demo-preview`):** shows a site at desktop, tablet or phone width, with next, previous and buy buttons. It hides the header and footer while it is open.
+- **Video playlist (`video-playlist`):** give an item a video file or an Aparat or YouTube link to play it. Until then it plays an animated scene from `components/scenes`, with working play, scrub and full-screen controls.
+- **Feature index (`feature-index`):** the numbering runs through all groups, and the side menu follows the scroll.
+
+**Its 12 blocks, by purpose:**
+- **Header and footer:** `site-header`, `site-footer`
+- **Hero and layout:** `hero-waves`, `not-found`
+- **Showing the product:** `demo-gallery`, `demo-preview`, `video-playlist`
+- **Content:** `stat-band`, `feature-index`, `faq-list`, `rich-text`
+- **Buying:** `licence-form`
+
+**Themes:** three pairs, `saffron` (the design), `indigo` and `madder`, each with a `-light` half. The button in the header switches between the halves.
+
+**Placeholders to replace:** the brand, logo, texts, features, licence prices and support terms are invented, and so are the businesses in the mini sites. Photos load from Unsplash. Nothing was copied from the original's files. The buy form checks its input but sends nothing.
