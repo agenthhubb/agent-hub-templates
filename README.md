@@ -14,6 +14,7 @@ templates/
 ├─ template-5/        داروخانه نارون (mint online pharmacy)
 ├─ template-6…14/     nine page-based storefronts (see “Templates 6–14”)
 ├─ template-15/       نوگپ (online chat / SaaS landing site with a 3D robot)
+├─ template-16/       گذر (immigration consultancy: country guides, assessment, booking)
 └─ scripts/           new-template.ts, run.ts
 ```
 
@@ -352,3 +353,33 @@ Mega menus, footer columns and FAQ sections are flat lists in the builder: items
 **Themes:** `plum` (the design), `ocean`, `forest`, `night` (dark). `primary` also colours the robot, the scenes and the tablet screens; `accent` is the near-black «شروع رایگان» button.
 
 **Placeholders to replace:** the brand, logo, texts, prices, customers, reviews, chart figures, seals and contact details are all invented for the demo. Nothing was copied from raychat.io's files. The contact and sign-in forms check their input but send nothing; the comments in `ContactForm.vue` and `AuthForm.vue` mark where to call an API. The language links are placeholders too.
+
+## template-16 (گذر)
+
+A gold and slate site for an immigration consultancy, laid out after go2tr.com. Run it with `bun run dev 16`. It is block-based like templates 1–5 and 15, so the builder can edit its pages. It has no shop.
+
+**Pages:** home, countries (filter by goal or region), a guide per country for study, work and investment (`/countries/:slug/:path?`), offers, cases, magazine and articles, about, contact, booking, assessment, login, terms, 404 and `/blocks`.
+
+**What is special in this design:**
+- **White column:** each block's frame is itself the white column with hairlines at both sides (`.block-frame` in `main.css`). A block that needs the full width, like the header, carries the class `t16-full`.
+- **Header:** a sticky bar with a six-tab mega menu, site search (it also matches Arabic «ي» and «ك») and a full-screen menu on phones.
+- **Promo strip:** rotating seasonal messages in four colour tones, each with its own drawn flowers. It pauses under the pointer.
+- **Hero video (`hero-video`):** set a video link to play it. Until then the button plays a short photo story from `content/story.ts`.
+- **Assessment (`assessment-form`):** eight questions, one at a time, with the answers collected on a sheet beside them. The questions change with the goal. It then lists three countries with the reasons for each. The questions and rules are in `questions.ts`, and any answer can be reopened from the sheet.
+- **Booking (`booking-form`):** session type, day and hour. If the visitor has done the assessment, its sheet can go with the request.
+- **Artwork:** the service objects, sample visas, certificates and dotted world map are SVG drawn in `components/art`.
+
+**Its 33 blocks, by purpose:**
+- **Header and footer:** `site-header`, `promo-strip`, `site-footer`
+- **Hero and layout:** `hero-video`, `cases-hero`, `page-intro`, `not-found`
+- **Countries and services:** `service-cards`, `country-grid`, `country-directory`, `country-hero`, `country-guide`, `offer-list`
+- **Trust:** `case-cards`, `review-cards`, `reason-panel`, `licence-wall`, `value-cards`, `milestone-curve`, `office-tabs`, `about-story`
+- **Content:** `article-cards`, `article-view`, `faq-accordion`, `rich-text`
+- **Calls to action:** `cta-panel`, `installment-panel`, `social-panel`, `app-strip`
+- **Forms:** `assessment-form`, `booking-form`, `contact-form`, `auth-form`
+
+Countries, cases, offers and articles are data, not block settings: edit them in `src/content`. `guide.ts` builds every country guide from the figures in `countries.ts`.
+
+**Themes:** `gold` (the design), `lagoon`, `brick`, `night` (dark).
+
+**Placeholders to replace:** the brand, logo, texts, cases, reviews, licences, offices, prices and contact details are invented. The country figures (tuition, living costs, salaries, processing times) are rough samples, not advice; replace them before the site goes live, because the guides and the assessment both use them. Photos load from Unsplash. Nothing was copied from go2tr.com's files. The booking, contact and sign-in forms check their input but send nothing.

@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@import "@templates/core/styles/core.css";
+
+/* Template-only tokens. Colours come from the theme; radii scale with the theme's `radius`. */
+@theme inline {
+  --radius-btn: calc(0.5rem * var(--theme-radius-scale));    /* buttons, inputs (8px) */
+  --radius-card: calc(0.75rem * var(--theme-radius-scale));  /* photos, cases (12px) */
+  --radius-box: calc(1rem * var(--theme-radius-scale));      /* service cards (16px) */
+  --radius-panel: calc(1.5rem * var(--theme-radius-scale));  /* banners, footer (24px) */
+
+  --color-line: var(--t16-line);
+  --color-line-soft: var(--t16-line-soft);
+  --color-mist: var(--t16-mist);
+  --color-gold-ink: var(--t16-gold-ink);
+  --color-gold-line: var(--t16-gold-line);
+  --color-success: #1f8a5b;
+  --color-danger: #c93a3a;
+
+  --shadow-card: 0 10px 30px 0 color-mix(in srgb, #37474f 10%, transparent);
+  --shadow-float: 0 30px 60px -20px rgb(20 30 36 / 0.28);
+}
+
+:root,
+[data-theme-scope] {
+  --t16-line: color-mix(in srgb, var(--theme-ink) 20%, var(--theme-surface));
+  --t16-line-soft: color-mix(in srgb, var(--theme-ink) 8%, var(--theme-surface));
+  --t16-mist: color-mix(in srgb, var(--theme-ink) 7%, var(--theme-surface));
+  /* gold text on white: a deeper gold, or small labels are unreadable */
+  --t16-gold-ink: color-mix(in srgb, var(--theme-primary) 62%, #3a2400);
+  --t16-gold-line: color-mix(in srgb, var(--theme-primary) 45%, var(--theme-surface));
+}
+[data-theme="night"] {
+  --t16-gold-ink: var(--theme-primary);
+}
+
+:root {
+  --header-h: 4.25rem;
+}
+@media (width >= 64rem) {
+  :root { --header-h: 6.75rem; --block-gap-md: 5.75rem; --block-gap-lg: 6.5rem; }
+}
+
+/* Content inside the white column. */
+@utility inner {
+  width: 100%;
+  max-width: 72.875rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@utility field-control {
+  display: block;
+  width: 100%;
+  height: 3rem;
+  border: 1px solid var(--t16-line);
+  border-radius: var(--radius-btn);
+  background: var(--theme-surface);
+  padding-inline: 0.875rem;
+  font-size: 0.9375rem;
+  color: var(--theme-ink);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  &::placeholder { color: color-mix(in srgb, var(--theme-ink-muted) 75%, transparent); }
+  &:focus { border-color: var(--theme-primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-primary) 22%, transparent); }
+  &[aria-invalid="true"] { border-color: var(--color-danger); }
+}
+
+@layer base {
+  html { scroll-padding-top: calc(var(--header-h) + 1rem); }
+  :focus-visible { outline-color: var(--t16-gold-ink); }
+  button:not(:disabled) { cursor: pointer; }
+  input[type="search"]::-webkit-search-cancel-button { display: none; }
+}
+
+/* unlayered on purpose: they refine the `field-control` utility */
+textarea.field-control { height: auto; padding-block: 0.75rem; line-height: 1.8; }
+select.field-control {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  background: var(--theme-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23889298' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat left 0.75rem center / 1.125rem;
+}
+
+/* Every section sits in one white column with a hairline on each side, so the block frame itself is the column.
+   Full-width blocks (header, announcement bar) carry `t16-full`. */
+.block-frame:not(:has(> .t16-full)) {
+  max-width: 78rem;
+  margin-inline: auto;
+  border-inline: 1px solid var(--t16-line-soft);
+  background: var(--theme-surface);
+}
+.block-frame--surface-tint:not(:has(> .t16-full)) { background: var(--t16-mist); }
+
+/* The frame of the header must be the sticky element, or it scrolls away with its own wrapper. */
+.block-frame:has(> .t16-header) {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+/* `**word**` in titles: gold on dark banners, deeper gold on white */
+.rich-strong { font-weight: inherit; color: var(--t16-gold-ink); }
+.on-dark .rich-strong { color: var(--theme-primary); }
+
+/* Long text: articles, terms, country guides */
+.prose-fa { line-height: 2.1; }
+.prose-fa > * + * { margin-top: 1.1rem; }
+.prose-fa h2 { margin-top: 2.5rem; font-size: 1.5rem; line-height: 1.6; font-weight: 800; }
+.prose-fa h3 { margin-top: 1.75rem; font-size: 1.15rem; font-weight: 800; }
+.prose-fa .rich-strong { color: inherit; font-weight: 700; }
+.prose-fa ul { display: grid; gap: 0.5rem; }
+.prose-fa li { position: relative; padding-inline-start: 1.25rem; }
+.prose-fa li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0.95em; width: 0.45rem; height: 2px; background: var(--theme-primary); }
+.prose-fa blockquote { border: 1px solid var(--t16-gold-line); border-radius: var(--radius-card); background: var(--theme-highlight); padding: 1rem 1.25rem; }
+
+/* Panels that open and close by height */
+.fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
+.fold[data-open="true"] { grid-template-rows: 1fr; }
+.fold > * { overflow: hidden; }
+
+@keyframes t16-rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes t16-fade { from { opacity: 0; } }
+@keyframes t16-fill { from { transform: scaleX(0); } }
+@keyframes t16-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

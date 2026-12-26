@@ -184,6 +184,26 @@
         "vue-tsc": "^3.3.14",
       },
     },
+    "template-16": {
+      "name": "template-16",
+      "version": "0.0.0",
+      "dependencies": {
+        "@templates/core": "workspace:*",
+        "lucide-vue-next": "^1.0.0",
+        "vue": "^3.5.46",
+        "vue-router": "^5.6.1",
+      },
+      "devDependencies": {
+        "@tailwindcss/vite": "^4.3.5",
+        "@types/node": "^26.6.6",
+        "@vitejs/plugin-vue": "^6.0.11",
+        "@vue/tsconfig": "^0.9.1",
+        "tailwindcss": "^4.3.5",
+        "typescript": "~6.0.3",
+        "vite": "^8.4.0",
+        "vue-tsc": "^3.3.14",
+      },
+    },
     "template-2": {
       "name": "template-2",
       "version": "0.0.0",
@@ -609,6 +629,8 @@
     "template-14": ["template-14@workspace:template-14"],
 
     "template-15": ["template-15@workspace:template-15"],
+
+    "template-16": ["template-16@workspace:template-16"],
 
     "template-2": ["template-2@workspace:template-2"],
 
