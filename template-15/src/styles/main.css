@@ -1,0 +1,213 @@
+@import "tailwindcss";
+@import "@templates/core/styles/core.css";
+
+/*
+ * template-15 "نوگپ" — a live-chat / SaaS landing site drawn on a visible grid:
+ * two vertical rails, hairline dividers, sharp corners, dotted and squared papers.
+ * Colours come from the active theme (src/theme/presets.ts); every other shade is
+ * derived here with color-mix, so one colour re-tints the page, the scenes and the robot.
+ */
+@theme inline {
+  --radius-box: calc(0.25rem * var(--theme-radius-scale));    /* cards, tiles (4px) */
+  --radius-btn: calc(0.4rem * var(--theme-radius-scale));     /* buttons, inputs (6px) */
+  --radius-panel: calc(0.75rem * var(--theme-radius-scale));  /* mega menus, bubbles (12px) */
+
+  --color-line: var(--t15-line);
+  --color-line-strong: var(--t15-line-strong);
+  --color-mist: var(--t15-mist);
+  --color-mist-strong: var(--t15-mist-strong);
+  --color-primary-pale: var(--t15-primary-pale);
+  --color-primary-faint: var(--t15-primary-faint);
+  --color-primary-bright: var(--t15-primary-bright);
+  --color-coal: #141414;
+  --color-bezel: #222222;
+  --color-success: #1f9d61;
+  --color-danger: #d43a4a;
+
+  --shadow-lift: 0 10px 24px -12px rgb(0 0 0 / 0.22);
+  --shadow-menu: 0 24px 60px -18px rgb(20 6 24 / 0.32);
+
+  --animate-ping-soft: t15-ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+:root,
+[data-theme-scope] {
+  --t15-line: color-mix(in srgb, var(--theme-ink) 10.5%, var(--theme-canvas));
+  --t15-line-strong: color-mix(in srgb, var(--theme-ink) 18%, var(--theme-canvas));
+  --t15-mist: color-mix(in srgb, var(--theme-ink) 4.5%, var(--theme-canvas));
+  --t15-mist-strong: color-mix(in srgb, var(--theme-ink) 8%, var(--theme-canvas));
+  --t15-primary-pale: color-mix(in srgb, var(--theme-primary) 10%, var(--theme-canvas));
+  --t15-primary-faint: color-mix(in srgb, var(--theme-primary) 5%, var(--theme-canvas));
+  --t15-primary-bright: color-mix(in srgb, var(--theme-primary) 72%, #ff8af0);
+  --t15-dot: color-mix(in srgb, var(--theme-ink) 20%, transparent);
+}
+
+:root {
+  --page-max: 80rem;
+  --header-h: 3.25rem;
+}
+@media (width >= 80rem) {
+  :root { --header-h: 4rem; }
+}
+
+/* The two vertical rails every section sits between. */
+@utility rail {
+  max-width: 80rem;
+  margin-inline: 0.75rem;
+  border-inline: 1px solid var(--t15-line);
+  @media (width >= 82rem) {
+    margin-inline: auto;
+  }
+}
+
+@utility paper-dots {
+  background-image: radial-gradient(var(--t15-dot) 1px, transparent 1.2px);
+  background-size: 10px 10px;
+}
+@utility paper-dots-light {
+  background-image: radial-gradient(rgb(255 255 255 / 0.55) 1px, transparent 1.2px);
+  background-size: 10px 10px;
+}
+@utility paper-squares {
+  background-image:
+    linear-gradient(var(--t15-line) 2px, transparent 2px),
+    linear-gradient(90deg, var(--t15-line) 2px, transparent 2px);
+  background-size: 220px 140px;
+  background-position: center 16px;
+}
+
+@layer base {
+  :focus-visible {
+    outline-color: var(--theme-primary);
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* The frame of the header must be the sticky element, or it scrolls away with its own wrapper. */
+.block-frame:has(> .t15-header) {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+.rich-strong {
+  font-weight: inherit;
+  color: var(--theme-primary);
+}
+
+/* Hero button: a thin rainbow ring whose hue turns on hover. */
+.ring-rainbow {
+  position: relative;
+  isolation: isolate;
+}
+.ring-rainbow::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -2;
+  border-radius: calc(var(--radius-btn) + 2px);
+  background: conic-gradient(from 260deg, #07eeff, #3a64b1, #e27eae, #ba658e, #07eeff);
+}
+.ring-rainbow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-btn);
+  background: #131826;
+}
+.ring-rainbow:hover::after {
+  animation: t15-hue 1s linear infinite;
+}
+
+/* Dark button with the light plum bevel on its top edge. */
+.btn-bevel {
+  position: relative;
+  overflow: hidden;
+  background: var(--theme-accent);
+  color: var(--theme-on-accent);
+}
+.btn-bevel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.4rem;
+  background: linear-gradient(var(--theme-primary), color-mix(in srgb, var(--theme-primary) 70%, transparent), transparent);
+  pointer-events: none;
+}
+
+@utility field-control {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--t15-line-strong);
+  background: var(--theme-surface);
+  padding: 0.7rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  &::placeholder { color: var(--theme-ink-muted); opacity: 0.8; }
+  &:focus {
+    outline: none;
+    border-color: var(--theme-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-primary) 18%, transparent);
+  }
+  &[aria-invalid="true"] { border-color: #d43a4a; }
+}
+
+@keyframes t15-hue { to { filter: hue-rotate(360deg); } }
+@keyframes t15-ping { 75%, 100% { transform: scale(2.1); opacity: 0; } }
+@keyframes t15-dot {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-4px); }
+}
+@keyframes t15-word {
+  from { opacity: 0; filter: blur(8px); transform: translateY(5px); }
+}
+@keyframes t15-rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes t15-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ── feature scenes: assemble, hold, dissolve — 8s loops that only run on screen ── */
+.scene { display: block; width: 100%; height: auto; }
+.scene :is(.s-pop, .s-fade, .s-float) { transform-box: fill-box; transform-origin: center; }
+.scene:not(.is-live) *,
+.scene:not(.is-live) { animation-play-state: paused !important; }
+.scene .s-pop { animation: t15-s-pop 8s cubic-bezier(0.2, 0.9, 0.3, 1.1) var(--d, 0s) infinite both; }
+.scene .s-fade { animation: t15-s-fade 8s ease var(--d, 0s) infinite both; }
+.scene .s-float { animation: t15-s-float 4s ease-in-out var(--d, 0s) infinite; }
+.scene .s-spin { transform-origin: 480px 270px; animation: t15-spin 5s linear infinite; }
+.scene .s-drop { animation: t15-s-drop 3.2s cubic-bezier(0.5, 0, 0.8, 0.5) var(--d, 0s) infinite both; }
+.scene .s-dash { stroke-dasharray: 4 60; animation: t15-s-dash 2.2s linear var(--d, 0s) infinite; }
+@keyframes t15-s-pop {
+  0% { opacity: 0; transform: scale(0.72); }
+  9%, 88% { opacity: 1; transform: none; }
+  95%, 100% { opacity: 0; transform: scale(0.94); }
+}
+@keyframes t15-s-fade {
+  0% { opacity: 0; }
+  12%, 88% { opacity: 1; }
+  95%, 100% { opacity: 0; }
+}
+@keyframes t15-spin { to { transform: rotate(360deg); } }
+@keyframes t15-s-drop {
+  0% { opacity: 0; transform: translate(var(--x, 0), -40px); }
+  15% { opacity: 1; }
+  55% { transform: translate(calc(var(--x, 0px) * 0.12), 120px); }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translate(0, 262px); }
+}
+@keyframes t15-s-float { 50% { transform: translateY(-7px); } }
+@keyframes t15-s-dash { from { stroke-dashoffset: 64; } to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .scene .s-pop, .scene .s-fade, .scene .s-drop { animation: none !important; }
+}

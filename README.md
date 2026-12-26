@@ -13,6 +13,7 @@ templates/
 ├─ template-4/        کاج‌تک (green & orange computer, gaming and network store)
 ├─ template-5/        داروخانه نارون (mint online pharmacy)
 ├─ template-6…14/     nine page-based storefronts (see “Templates 6–14”)
+├─ template-15/       نوگپ (online chat / SaaS landing site with a 3D robot)
 └─ scripts/           new-template.ts, run.ts
 ```
 
@@ -323,3 +324,31 @@ template-6/src/
 ```
 
 The shared logic is in `packages/storefront`: a change there reaches all nine. To connect a real backend, replace `src/data/catalog.ts` and the composables; the pages stay as they are. Cart, wishlist, compare list and account are kept in `localStorage` under each store's own key. Product photos load from Unsplash and the Vazirmatn font from Google Fonts.
+
+## template-15 (نوگپ)
+
+A plum and white landing site for an online-chat product, laid out after raychat.io. Run it with `bun run dev 15`. It is block-based like templates 1–5, so the builder can edit all of it. It has no shop.
+
+**Pages:** home, features, pricing (monthly/yearly switch), contact, faq, terms, login, signup, 404 and `/blocks`.
+
+**What is special in this design:**
+- **Rails:** every section sits between two vertical hairlines (`rail` in `main.css`), with dotted (`paper-dots`) and squared (`paper-squares`) papers.
+- **3D robot (`components/robot/robot.ts`):** modelled in code with three.js, so there is no model file. It turns to the pointer, opens its eyes when the pointer is near, and hops when clicked. three.js is its own chunk (about 146 kB gzipped), loaded after the page. A flat drawing (`RobotFace.vue`) stands in until then, or when WebGL is missing. It stops rendering off screen and stays still under `prefers-reduced-motion`.
+- **Header:** sticky, with four mega menus (hover, click or keyboard), a playing chat demo in the product menu, a language menu, and a sheet menu on phones. Leave a menu's label empty to hide it.
+- **Tablet (`tablet-showcase`):** tilts flat as the page scrolls. Its three screens are HTML drawn at 1000×638 and scaled to fit; set a tab's `image` to use a screenshot.
+- **Feature tour (`feature-tour`):** a sticky list with reading progress beside five animated SVG scenes. An item's `image` replaces its scene.
+- **Chart, reviews and characters:** bars grow on screen, quotes appear word by word, and three drawn characters take turns asking the robot.
+
+**Its 17 blocks, by category:**
+- **Header and footer:** `site-header`, `site-footer`
+- **Hero and layout:** `hero-robot`, `page-header`
+- **Media:** `tablet-showcase`, `persona-chat`
+- **Content:** `benefits-grid`, `feature-tour`, `compare-table`, `stats-chart`, `faq-accordion`, `rich-text`
+- **Commerce and social:** `pricing-plans`, `logo-marquee`, `testimonials`
+- **Calls to action:** `contact-form`, `auth-form`
+
+Mega menus, footer columns and FAQ sections are flat lists in the builder: items with the same `group` form a column. Comparison rows separate their cells with `|`; «بله» and «خیر» become icons.
+
+**Themes:** `plum` (the design), `ocean`, `forest`, `night` (dark). `primary` also colours the robot, the scenes and the tablet screens; `accent` is the near-black «شروع رایگان» button.
+
+**Placeholders to replace:** the brand, logo, texts, prices, customers, reviews, chart figures, seals and contact details are all invented for the demo. Nothing was copied from raychat.io's files. The contact and sign-in forms check their input but send nothing; the comments in `ContactForm.vue` and `AuthForm.vue` mark where to call an API. The language links are placeholders too.
